@@ -288,12 +288,6 @@ footer{border-top:1px solid var(--line);padding:42px 0 60px;display:flex;flex-wr
 <div class="ey42">El mecanismo</div><h2>Cualquier momento tiene <span class="grad">cinco piezas.</span></h2>
 <div class="p-five" id="five"></div>
 <p class="big42">Casi siempre se mezclan y parecen una sola cosa. HDR las separa para que puedas elegir.</p>
-</section><section id="momento" class="infra42">
-<div class="ey42">Tu momento</div><h2>Prueba con <span class="grad">algo tuyo.</span></h2>
-<p class="big42">Escribe una frase sobre algo que te ha pasado hoy. Las cinco piezas se rellenan con tus palabras.</p>
-<textarea id="mi" rows="3" placeholder="Una frase basta." aria-label="Tu momento"></textarea>
-<div class="p-five" id="five2"></div>
-<div class="acciones"><a class="btn pr" id="seguir" href="/plataforma/?v=43" hidden>Seguir con este momento en HDR →</a></div>
 </section><div class="lg47"><section id="mapas">
 <div class="orb" aria-label="Explorar los cuatro estados" role="group">
 <svg viewBox="0 0 600 600" aria-hidden="true">
@@ -454,7 +448,7 @@ var FIVE=[
 {k:'ha',sy:'Ha',name:'Lo que haces',c:'#6ee0b0',d:'Lo que te pide hacer.'},
 {k:'el',sy:'El',name:'Desde dónde eliges',c:'#e5e5ea',d:'Desde dónde respondes.'}];
 function five(box){box.innerHTML=FIVE.map(function(f,i){return (i?'<span class="ar" aria-hidden="true">→</span>':'')+'<div class="el" data-k="'+f.k+'" style="--c:'+f.c+'"><span class="n">'+(i+1)+'</span><span class="sy">'+f.sy+'</span><span class="nm">'+f.name+'</span><span class="tx">'+f.d+'</span></div>'}).join('')}
-five($('#five'));five($('#five2'));
+five($('#five'));if($('#five2'))five($('#five2'));
 
 var EMO=['miedo','ansiedad','rabia','enfado','tristeza','triste','frustración','frustrad','culpa','vergüenza','alegría','nervios','inquietud','celos','soledad','agobio','agobiad','preocupación','preocupad','impotencia','decepción','angustia','estrés','cansancio','harto','harta','envidia','pena','inseguridad','insegur','orgullo','ilusión','calma'];
 var ADD=['siempre','nunca','nadie','todo el mundo','seguro que','seguramente','creo que','pienso que','debería','tendría que','me ignora','no le importo','pasa de mí','otra vez','como siempre','es culpa','está claro'];
@@ -474,11 +468,11 @@ function fill(text){
     el.querySelector('.tx').textContent=has?v[k]:f.d;
     el.classList.toggle('own',!!(has&&v.own[k]));
     if(has)el.classList.add('lit');else if(el.closest('#five2'))el.classList.remove('lit');});
-  $('#seguir').hidden=!has;
+  if($('#seguir'))$('#seguir').hidden=!has;
 }
-$('#mi').addEventListener('input',function(){fill(this.value)});
-$('#seguir').addEventListener('click',function(e){e.preventDefault();try{localStorage.setItem('hdr_momento',$('#mi').value.trim())}catch(_){}location.href=APP_URL});
-$$('[data-go]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();$('#momento').scrollIntoView({behavior:RM?'auto':'smooth'});setTimeout(function(){$('#mi').focus({preventScroll:true})},RM?0:650)})});
+$('#mi')&&$('#mi').addEventListener('input',function(){fill(this.value)});
+$('#seguir')&&$('#seguir').addEventListener('click',function(e){e.preventDefault();try{localStorage.setItem('hdr_momento',$('#mi').value.trim())}catch(_){}location.href=APP_URL});
+$$('[data-go]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();$('#momento')&&$('#momento').scrollIntoView({behavior:RM?'auto':'smooth'});setTimeout(function(){$('#mi').focus({preventScroll:true})},RM?0:650)})});
 (function(){var tiles=$$('#five .el'),done=false;function go(){if(done)return;done=true;tiles.forEach(function(el,i){setTimeout(function(){el.classList.add('lit')},RM?0:250+i*450)})}
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(en){if(en[0].isIntersecting){go();io.disconnect()}},{threshold:.4});io.observe($('#five'))}else go();})();
 
