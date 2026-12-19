@@ -26,5 +26,5 @@ for(const diff of [{q:'otro'},{u:'m'},{area:'otra'},{link33:''},{link33:'demo35-
 assert.equal(pairs35([a,a,b]).length,0)
 assert.equal(pairs35([a,b].map(r=>({...r,link33:'2026-12-01T10:01:11.456Z'}))).length,1)
 state.pair35='i12-i23'
-assert.ok(relations35(logs).includes('Leé las respuestas'))
+assert.ok(relations35(logs).includes('Lee las respuestas'))
 console.log('Relations OK')

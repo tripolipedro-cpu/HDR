@@ -12,7 +12,7 @@ aside{padding:18px;overflow:auto;max-height:calc(100svh - 155px);overflow-wrap:a
 @media(max-width:840px){header small{display:none}.tools{width:100%}.tools input{flex:1;min-width:125px}.title{margin:12px 0}#board{min-width:0;padding:7px;gap:8px}.tile{font-size:1.16cqw;height:2.55cqw;border-top-width:1px;border-radius:1px}.tiles{gap:.22cqw}.middle{grid-template-columns:1fr;gap:5px}.rail{grid-template-columns:repeat(3,minmax(0,1fr))}.topic{font-size:10px;padding:3px;min-height:30px;gap:3px}.stage{min-height:0;max-height:75svh}.map h3{font-size:12px;gap:4px}#hub{padding:7px 12px}#papers{grid-template-columns:1fr}.legend{gap:7px;font-size:12px}.wide .stage{max-height:85svh}.title h1{font-size:23px}.tools button{padding:8px}#board.zoomed{min-width:1080px}.zoomed .tile{font-size:12px;height:25px}.zoomed .middle{grid-template-columns:1fr 1.25fr 1fr}.zoomed .rail{grid-template-columns:1fr 1fr}}
 .research-link{background:#7cc7e81a;border:1px solid #7cc7e866;border-radius:24px;padding:8px 13px;color:#b6eaff;font-weight:600}</style></head>
 <body><header><a href="/"><strong class="grad">∞ HDR</strong>　<small>Volver al inicio</small></a><div class="row"><a href="#metodo">Método</a><a href="#estudios">Estudios científicos ↗</a></div></header>
-<main><div class="title"><div><h1>La ontología que sostiene <span class="grad">HDR</span></h1><p>4 mapas · 12 submapas · 578 fichas. Elegí una ficha o escribí un momento en el centro.</p></div>
+<main><div class="title"><div><h1>La ontología que sostiene <span class="grad">HDR</span></h1><p>4 mapas · 12 submapas · 578 fichas. Elige una ficha o escribí un momento en el centro.</p></div>
 <div class="tools"><a class="research-link" href="/ontologia/investigacion/">Mapa integral de investigación</a><input type="search" id="search" aria-label="Buscar ficha" placeholder="Buscar nombre o código"><button id="minus" aria-label="Alejar">−</button><button id="fit">Ajustar</button><button id="plus" aria-label="Acercar">＋</button><button id="wide" aria-pressed="false">Ampliar</button></div></div>
 <div class="layout"><div class="stage" id="stage"><div id="board">
 <div class="band"><div class="map" id="exp"></div><div class="map" id="emo"></div></div>
@@ -20,7 +20,7 @@ aside{padding:18px;overflow:auto;max-height:calc(100svh - 155px);overflow-wrap:a
 <div class="band bottom"><div class="map" id="obs"></div><div class="map" id="elc"></div></div><svg id="lines" aria-hidden="true"></svg>
 </div></div><aside id="panel" aria-label="Detalle de la selección"></aside></div>
 <div class="row legend"><span id="status" aria-live="polite"></span><span>○ Selección o palabra detectada</span><span>━ Vínculo HDR</span><span>┄ Submapa o afinidad</span><a href="#panel">Ver detalle ↓</a></div>
-<details id="metodo"><summary>Cómo leer las conexiones</summary><p>Las fichas reúnen conceptos de cuatro mapas. El código identifica el mapa y el número de la ficha. Las iniciales pueden repetirse. El borde superior indica el bloque del catálogo.</p><p id="audit"></p><p>Al escribir, el motor local busca términos y raíces de palabras. Une coincidencias de la misma frase y aplica las reglas de HDR. Puede ignorar el contexto o una negación. Tocá una ficha para aislar sus vínculos en ambas direcciones. Conectar recupera la lectura del texto. Las líneas punteadas muestran la clasificación o una afinidad temática. No representan correlaciones estadísticas, diagnósticos ni relaciones causales.</p><p>El texto se procesa en esta pestaña. Este visor no lo guarda ni lo envía a un modelo.</p></details>
+<details id="metodo"><summary>Cómo leer las conexiones</summary><p>Las fichas reúnen conceptos de cuatro mapas. El código identifica el mapa y el número de la ficha. Las iniciales pueden repetirse. El borde superior indica el bloque del catálogo.</p><p id="audit"></p><p>Al escribir, el motor local busca términos y raíces de palabras. Une coincidencias de la misma frase y aplica las reglas de HDR. Puede ignorar el contexto o una negación. Toca una ficha para aislar sus vínculos en ambas direcciones. Conectar recupera la lectura del texto. Las líneas punteadas muestran la clasificación o una afinidad temática. No representan correlaciones estadísticas, diagnósticos ni relaciones causales.</p><p>El texto se procesa en esta pestaña. Este visor no lo guarda ni lo envía a un modelo.</p></details>
 <details id="estudios"><summary>Fundamentos científicos y límites</summary><p>Una referencia por submapa. Estas publicaciones orientan preguntas y categorías. La selección de fichas, sus enlaces y la eficacia de HDR requieren validación propia.</p><div id="papers"></div></details>
 </main><script>
 /*ENGINE*/
@@ -87,11 +87,11 @@ function show(mode='',id=null){
  const e=index.get(id)
  out='<span class="ey">'+M[e.k].v+' / '+id.toUpperCase()+' · '+esc(e.s)+'</span><h2>'+esc(e.es)+'</h2><p>'+esc(e.d)+'</p><p class="question">'+esc(e.q)+'</p><small>'+esc(e.src)+'</small><p>Submapas</p>'+paths.filter(p=>p.kind==='topic').map(p=>row(p.b,p.why)).join('')+'<p>'+(e.peers.size?'Conexiones directas':'Afinidades sugeridas')+'</p>'+paths.filter(p=>p.kind!=='topic').map(p=>row(p.b,p.why)).join('')
  }else if(mode==='text'&&box.value.trim()){
- out='<span class="ey">ATENCIÓN</span><h2>'+roots.size+' coincidencias</h2><p>'+(roots.size?'Elegí una ficha para explorar su red. Volvé a Conectar para recuperar la lectura.':'Probá con otras palabras o buscá una ficha por nombre.')+'</p>'+[...notes].map(([x,s])=>row(x,'«'+s+'»')).join('')
+ out='<span class="ey">ATENCIÓN</span><h2>'+roots.size+' coincidencias</h2><p>'+(roots.size?'Elige una ficha para explorar su red. Vuelve a Conectar para recuperar la lectura.':'Prueba con otras palabras o busca una ficha por nombre.')+'</p>'+[...notes].map(([x,s])=>row(x,'«'+s+'»')).join('')
  if(paths.some(p=>!['topic','origin'].includes(p.kind)))out+='<p>Relaciones propuestas</p>'+paths.filter(p=>!['topic','origin'].includes(p.kind)).map(p=>row(p.b,p.a.toUpperCase()+' · '+p.why)).join('')
  out+=[...active].filter(x=>x.startsWith('topic')).map(x=>row(x,'Submapa relacionado')).join('')
  }else{
- out='<span class="ey">GUÍA DE LECTURA</span><h2>¿Qué se conecta?</h2><p>Explorá cómo se relacionan los hechos, las emociones y tus respuestas. Los doce submapas del centro permiten mirar un tema desde varios mapas.</p>'+['exp','emo','obs','elc'].map(k=>'<div class="key" style="--c:'+M[k].c+'"><b>'+M[k].v+'</b>'+M[k].sub+'</div>').join('')+'<a href="#estudios">Ver las 12 referencias científicas ↓</a>'
+ out='<span class="ey">GUÍA DE LECTURA</span><h2>¿Qué se conecta?</h2><p>Explora cómo se relacionan los hechos, las emociones y tus respuestas. Los doce submapas del centro permiten mirar un tema desde varios mapas.</p>'+['exp','emo','obs','elc'].map(k=>'<div class="key" style="--c:'+M[k].c+'"><b>'+M[k].v+'</b>'+M[k].sub+'</div>').join('')+'<a href="#estudios">Ver las 12 referencias científicas ↓</a>'
  }
  panel.innerHTML=out;panel.scrollTop=0;draw()
 }
@@ -120,7 +120,7 @@ $('search').oninput=()=>{
 const templates=['Me cuesta pedir lo que necesito porque temo…','Cuando siento presión, mi primera reacción es…','Quiero poner un límite y a la vez cuidar…','Me di cuenta de que interpreté…']
 $('ideas').onclick=()=>{
  clearTimeout(timer)
- panel.innerHTML='<h2>Elegí un inicio</h2><p>Se agrega a tu texto. Podés cambiar cada palabra.</p>'+templates.map((s,i)=>'<button class="link" data-t="'+i+'">'+s+'</button>').join('')
+ panel.innerHTML='<h2>Elige un inicio</h2><p>Se agrega a tu texto. Puedes cambiar cada palabra.</p>'+templates.map((s,i)=>'<button class="link" data-t="'+i+'">'+s+'</button>').join('')
  panel.scrollTop=0;panel.scrollIntoView({block:'nearest'})
 }
 panel.onclick=e=>{
