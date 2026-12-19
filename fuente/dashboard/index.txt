@@ -1,0 +1,52 @@
+1|Atención voluntaria|¿Hasta qué punto pude volver a lo que elegí atender?|s
+1|Distancia metacognitiva|¿Cuánto pude mirar mi pensamiento como una interpretación?|s
+1|Detección del automatismo|¿Noté el impulso antes de actuar?|b
+1|Observación sin juicio|¿Cuánto pude describir lo ocurrido sin calificarme?|s
+2|Presencia|¿Cuánto de mi atención estaba en lo que pasaba ahora?|s
+2|Intervalo de elección|¿Cuántos segundos dejé entre el impulso y mi respuesta?|t
+2|Anticipación|¿Cuántos desenlaces di por seguros antes de hablar?|n
+2|Rumiación|¿Cuántos minutos volví sobre lo mismo tras la escena?|m
+8|Locus interno|¿Cuánto pude identificar lo que sí dependía de mí?|s
+8|Claridad de valores|¿Pude nombrar qué quería cuidar?|b
+8|Conflicto de criterios|¿Cuántos criterios propios sentí en tensión?|n
+8|Pertenencia|¿Cuánto pesó el miedo a quedar fuera al elegir?|s
+11|Hecho e interpretación|¿Pude separar lo que pasó de lo que supuse?|b
+11|Contraste de evidencia|¿Cuántas suposiciones comprobé preguntando?|n
+11|Tolerancia a la incertidumbre|¿Cuánto pude dejar abierto lo que aún no sabía?|s
+11|Revisión de expectativas|¿El resultado fue distinto de lo que esperaba?|b
+0|Foco perceptivo|¿Cuántas señales concretas pude describir?|n
+0|Interocepción|¿Cuánto distinguí una sensación corporal antes de explicarla?|s
+0|Atención al entorno|¿Qué detalle del entorno cambió mi lectura?|x
+0|Sesgo de atención|¿Noté algo que contradecía mi primera impresión?|b
+6|Flexibilidad interpretativa|¿Cuántas lecturas distintas consideré?|n
+6|Certeza inicial|¿Qué tan seguro estaba de mi primera explicación?|s
+6|Exigencia interna|¿Cuánto pesó lo que creía que debía demostrar?|s
+6|Papel asumido|¿Qué papel sentí que tenía que cumplir?|x
+7|Diálogo interno|¿Qué frase me repetí antes de elegir?|x
+7|Precisión del lenguaje|¿Pude cambiar una acusación por una descripción concreta?|b
+7|Significado atribuido|¿Qué significado le di a lo que escuché?|x
+7|Reformulación|¿Cómo lo diría ahora con otras palabras?|x
+4|Seguridad en el vínculo|¿Cuánta libertad sentí para expresar un desacuerdo?|s
+4|Escucha|¿Comprobé que había entendido a la otra persona?|b
+4|Reciprocidad|¿En qué medida hubo espacio para las dos necesidades?|s
+4|Reparación|¿Retomé algo que había quedado pendiente entre nosotros?|b
+4|Aprobación externa|¿Cuánto influyó la necesidad de agradar?|s
+4|Límites en el vínculo|¿Pude expresar el límite que necesitaba?|b
+9|Regulación fisiológica|¿Cuánto logré aliviar la tensión corporal que percibí?|s
+9|Tiempo de recuperación|¿Cuántos minutos tardé en volver a sentir calma?|m
+9|Intensidad emocional|¿Qué intensidad tuvo la emoción más presente?|s
+9|Claridad emocional|¿Qué emoción pude nombrar?|x
+9|Necesidad reconocida|¿Qué necesitaba en ese momento?|x
+9|Energía disponible|¿Con cuánta energía llegué a la conversación?|s
+3|Campo de posibilidad|¿Cuántas respuestas vi como opciones reales?|n
+3|Reactividad automática|¿Cuánto seguí mi primer impulso sin detenerme?|s
+3|Coherencia decisional|¿Cuánto coincidió lo que hice con el criterio que quería respetar?|s
+3|Elección consciente|¿Comparé alternativas antes de actuar?|b
+5|Contexto|¿Qué condición hizo más fácil repetir mi respuesta habitual?|x
+5|Preparación|¿Preparé una condición concreta para hablar mejor?|b
+5|Costo de callar|¿Qué dejé de atender por evitar la conversación?|x
+5|Recursos de apoyo|¿Qué recurso o persona me ayudó a elegir?|x
+10|Intención y conducta|¿Hice lo que me había propuesto?|b
+10|Excepción al patrón|¿Actué de otra manera frente a una situación conocida?|b
+10|Transferencia|¿Usé lo aprendido en otro ámbito de mi vida?|b
+10|Aprendizaje|¿Qué quiero recordar para la próxima vez?|x

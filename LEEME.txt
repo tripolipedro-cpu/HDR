@@ -1,0 +1,147 @@
+HDR OS · MI HUELLA — EXPORTACIÓN COMPLETA V47
+18 de diciembre de 2026
+Publicación: https://hdr-os-huella.petertripoli.chatgpt.site/
+Commit: e72cbd1ad2bcba07b6de8bb43df8a7f37538da76
+
+INICIO
+======
+1. Descomprimir todo el ZIP en una carpeta.
+2. Abrir Terminal en esa carpeta (Node.js 20 o superior).
+3. Ejecutar: node servidor-local.mjs
+4. Abrir en el navegador: http://127.0.0.1:8913/
+   Para detener el servidor: Ctrl+C.
+La portada es index.html. Se puede abrir directamente con doble clic para
+verla, pero para navegar entre las siete páginas y conservar el mismo origen
+de almacenamiento, usar el servidor local. Las rutas / son idénticas a
+las publicadas; no se modificaron para adaptarlas al protocolo file://.
+
+PÁGINAS COMPLETAS (HTML EXACTO DEL PAQUETE V47)
+==============================================
+index.html                          Portada / opener
+plataforma/index.html               Plataforma HDR OS, mapas y herramientas
+demo/index.html                     Demo interactiva
+recorrido/index.html                Recorrido de experiencia
+luz/index.html                      Experiencia de luz
+ontologia/index.html                Ontología y método
+ontologia/investigacion/index.html  Mapa integral de investigación y auditoría
+Acceso directo a la auditoría local:
+http://127.0.0.1:8913/ontologia/investigacion/?audit=1&v=47
+
+Las páginas se extrajeron sin reescritura del bundle de la publicación.
+Estilos, scripts, SVG, imágenes PNG en base64, iconos y fichas están incluidos
+en los HTML. No existen archivos separados de fuentes web en la publicación:
+se usan familias tipográficas del sistema. Los enlaces a estudios externos
+y artefactos de terceros conservan sus URL; requieren conexión si se abren.
+
+CÓDIGO FUENTE ORIGINAL (fuente/)
+===============================
+web/index.html                      Fuente original de la portada
+web/plataforma/index.html           Fuente completa de la plataforma, datos y fichas
+web/demo/index.html                 Fuente de demo
+web/recorrido/index.html            Fuente de recorrido
+web/luz/index.html                  Fuente de luz
+dashboard/example.json              Datos de ejemplo del panel
+dashboard/hero.css                  Estilos de portada
+dashboard/hero.html                 Fragmento fuente del opener
+dashboard/index.txt                 Plantilla de panel
+dashboard/map.js                    Lógica del mapa y panel
+dashboard/style.css                 Estilos del panel
+ontology/index.html                 Plantilla de ontología
+ontology/graph.js                   Lógica del grafo ontológico
+research/index.html                 Plantilla del atlas de investigación
+research/audit.json                 Auditoría: 41 fichas y 82 vínculos propuestos
+scripts/build.mjs                   Ensamblado de la publicación
+scripts/map.mjs                     Generación del mapa
+scripts/ontology.mjs                Ensamblado de ontología e investigación
+scripts/audit-test.mjs               Pruebas de auditoría
+scripts/bridge-test.mjs              Pruebas de integración
+scripts/evolution-test.mjs           Pruebas de evolución
+scripts/home-test.mjs                Pruebas de portada
+scripts/identity-test.mjs            Pruebas de identidad
+scripts/ontology-test.mjs            Pruebas de ontología
+scripts/overview-test.mjs            Pruebas de visión general
+scripts/points-test.mjs              Pruebas de puntos
+scripts/relations-test.mjs           Pruebas de relaciones
+scripts/research-test.mjs            Pruebas de investigación
+scripts/test.mjs                     Pruebas del proyecto
+scripts/validate-artifact.mjs         Validación del bundle
+worker/api.mjs                      Lógica propia HDR de contraste opcional
+worker/handler.mjs                  Enrutador y control de API propios de HDR
+dist/server/index.js                Bundle exacto de publicación, lógica propia HDR
+.openai/hosting.json                Manifiesto original (identificador, no credenciales)
+dist/.openai/hosting.json            Copia generada del manifiesto
+
+Para trabajar como desarrollador: editar la fuente en fuente/; los HTML de
+la raíz son una copia exacta lista para navegar. El build original se ejecuta
+desde fuente/ con node scripts/build.mjs. Si se reconstruye el proyecto,
+hay que regenerar también los HTML de la raíz desde el objeto pages del bundle.
+
+PORTABILIDAD Y LÍMITES
+=====================
+servidor-local.mjs es un adaptador nuevo, separado, para servir los HTML
+exactos desde disco y conservar la API original cuando esté configurada.
+No se modifica el proyecto publicado. No hay barra inyectada de ChatGPT,
+scripts de protección Cloudflare, cookies, claves, tokens de acceso, ni
+historial personal de usuarios en la exportación. Se conserva el código
+propio del servidor HDR (compatible con Workers), necesario para la lógica
+de la API, así como el manifiesto original para reconstruir el proyecto.
+Los valores de entorno HDR_ENDPOINT, HDR_MODEL_TOKEN y HDR_PILOT_TOKEN no
+se incluyen; sin ellos, el contraste IA remoto no estará disponible en local,
+tal como prevé el código original. No se exportan datos guardados en el
+localStorage de un navegador concreto; el almacenamiento de localhost comienza
+en su propio origen. No se ha añadido la portada HDR-OS-maestro.html.
+
+SHA256SUMS.txt lista los hashes de los archivos exportados antes de empaquetar.
+
+CAMBIOS V48 (18/12/2026) · NUEVO OPENER
+=======================================
+Archivos modificados: index.html, fuente/web/index.html, fuente/scripts/home-test.mjs
+- Nuevo opener: «Entre lo que te pasa y lo que haces, hay un momento para elegir».
+- Botón principal «Mirar un momento mío · 5 min» (lleva a /plataforma/?v=43).
+- Debajo, se mantienen «La ontología que sostiene HDR» (/ontologia/) y
+  «Mapa integral de investigación» (/ontologia/investigacion/).
+- Secciones nuevas: cinco piezas, ecosistema Antes/Durante/Después/Con el tiempo,
+  «Tu momento» (las cinco piezas se rellenan con la frase del visitante), confianza y cierre.
+- Se conservan todos los enlaces a los mapas y a la plataforma (#conexiones, #articulos,
+  #criterio, #escenarios, #revisiones, #mimapa, #mipanel), los cuatro mapas interactivos,
+  el recorrido y las preguntas frecuentes.
+- Fuera de la portada: El Intervalo, Metamapa y Artículos personales (renombrado «Tus criterios»).
+- Todo el texto de la portada en español de España, sin voseo.
+- Todas las pruebas de fuente/scripts pasan.
+
+CAMBIOS V49 (18/12/2026) · HDR EN 30 SEGUNDOS
+=============================================
+Archivos modificados: index.html, fuente/web/index.html, fuente/scripts/home-test.mjs
+- Nueva sección #viaje justo debajo del opener: el journey real de la plataforma
+  (Expresar, Reconocer, Comprender, Elegir, Experimentar, Integrar) en 30 segundos.
+- Se reproduce sola al verla (5 s por paso), con pausa y pasos clicables.
+- En cada paso: qué haces, qué hace HDR, qué mapas se encienden y qué te llevas (se acumula).
+- Sin ejemplos: el recorrido es abstracto para no sesgar.
+- «Cómo funciona» del menú lleva ahora a esta sección. Todas las pruebas pasan.
+
+CAMBIOS V50 (18/12/2026) · PORTADA SIMPLIFICADA
+===============================================
+- Portada: opener → HDR en 30 segundos → Tu momento → confianza → cierre.
+- El mecanismo, el ecosistema, los cuatro mapas, las herramientas y Mi mapa pasan
+  dentro de «Explorar HDR» (desplegable al final), sin perder ningún enlace a mapas
+  ni a la plataforma. Menú: Cómo funciona · Explorar · La ontología · Mi mapa.
+
+CAMBIOS V51 (19/12/2026) · LANDING ÚNICA
+========================================
+- Opener nuevo: «Entre lo que pasa y lo que haces, hay un momento para elegir cómo responder
+  sin que tu automático tome el control» + «Identifica tus automatismos antes de que ellos
+  se identifiquen contigo» + mapa de identidad.
+- Una sola landing, sin desplegable «Explorar»: automatismos → HDR en 30 segundos → cinco piezas
+  → Tu momento → cuatro mapas → qué hay debajo → herramientas → ecosistema → Mi mapa
+  → recorrido → confianza → preguntas → investigación → cierre.
+- Menú: Cómo funciona · Los mapas · Mi mapa · La ontología. Se mantienen todos los enlaces.
+
+CAMBIOS V52 (19/12/2026)
+========================
+- «Experiencia» pasa a «momento» en la landing (cuatro mapas y preguntas frecuentes).
+- netlify.toml: Netlify publica la raíz, sin build.
+- _redirects: la carpeta fuente/ no se sirve en la web pública.
+
+- V53: «Mi mapa» pasa a «Mi registro» en la landing (menú, hero, ecosistema, sección de identidad, botones y recorrido de 30 s).
+
+- V54: «Mi mapa» pasa a «Mi registro» también dentro de la plataforma (textos visibles, en web y en fuente/). Las etiquetas internas guardadas en el navegador no cambian, para no romper datos ya guardados.
