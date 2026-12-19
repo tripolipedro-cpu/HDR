@@ -221,12 +221,12 @@ function show(i){
  $('result').hidden=!$('result').hidden;$('trial').setAttribute('aria-expanded',!$('result').hidden);$('trial').textContent=t+($('result').hidden?' ＋':' −')}
  $('extras').innerHTML=({3:[['Observo','observo'],['Pienso','pienso'],['Siento','siento'],['Hago','hago']],6:[['Ver patrones','patrones'],['Probar en otro ámbito','transferencia']]}[i]||[]).map(([label,id])=>'<a href="/plataforma/#'+id+'">'+label+' ↗</a>').join('')
  $('demo').href='/plataforma/'+(url?'#'+url:'');$('demo').textContent=l+' ↗'
- $('back').hidden=i===0;$('next').textContent=i===6?'Preparar mi conversación →':i?'Siguiente →':'Definir mis reglas →'
+ $('back').hidden=false;$('back').textContent=i===0?'← Inicio':'←';$('back').setAttribute('aria-label',i===0?'Volver al inicio':'Paso anterior');$('next').textContent=i===6?'Preparar mi conversación →':i?'Siguiente →':'Definir mis reglas →'
  rooms.forEach((g,j)=>{g.classList.toggle('on',j===i);g.setAttribute('aria-pressed',j===i);g.querySelector('rect[y="58"]').setAttribute('fill',j===i?'#354861':'#101825')})
  $('roads').innerHTML='<path class="road" d="M'+xy.join(' L')+'"/><path class="lit" d="M'+xy.slice(0,i+1).join(' L')+'"/>'
 }
 rooms.forEach((g,i)=>{g.onclick=()=>choose(i);g.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();choose(i)}}})
 $('next').onclick=()=>idx<6?show(idx+1):location.assign('/plataforma/')
-$('back').onclick=()=>show(Math.max(0,idx-1))
+$('back').onclick=()=>idx>0?show(idx-1):location.assign('/')
 show(0)
 </script></html>

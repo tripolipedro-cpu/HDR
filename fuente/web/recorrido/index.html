@@ -142,12 +142,12 @@ function show(i){
  $('result').hidden=!$('result').hidden;$('trial').setAttribute('aria-expanded',!$('result').hidden);$('trial').textContent=t+($('result').hidden?' ＋':' −')}
  $('extras').innerHTML=({3:[['Observo','observo'],['Pienso','pienso'],['Siento','siento'],['Hago','hago']],6:[['Ver patrones','patrones'],['Probar en otro ámbito','transferencia']]}[i]||[]).map(([label,id])=>'<a href="/plataforma/#'+id+'">'+label+' ↗</a>').join('')
  $('demo').href='/plataforma/'+(url?'#'+url:'');$('demo').textContent=l+' ↗'
- $('back').hidden=i===0;$('next').textContent=i===6?'Preparar mi conversación →':i?'Siguiente →':'Definir mis reglas →'
+ $('back').hidden=false;$('back').textContent=i===0?'← Inicio':'←';$('back').setAttribute('aria-label',i===0?'Volver al inicio':'Paso anterior');$('next').textContent=i===6?'Preparar mi conversación →':i?'Siguiente →':'Definir mis reglas →'
  rooms.forEach((g,j)=>{g.setAttribute('aria-pressed',j===i);g.classList.toggle('related',phase[j]===phase[i])})
 
 }
 rooms.forEach((g,i)=>g.onclick=()=>choose(i))
 $('next').onclick=()=>idx<6?choose(idx+1):location.assign('/plataforma/')
-$('back').onclick=()=>choose(Math.max(0,idx-1))
+$('back').onclick=()=>idx>0?choose(idx-1):location.assign('/')
 show(0)
 }</script></html>
