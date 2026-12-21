@@ -296,6 +296,13 @@ h2:not(:has(.grad)){background:linear-gradient(180deg,#fff 30%,#b9b9c0);-webkit-
 .ltdg b{font-size:15px;color:#fff;font-weight:600}.ltdg span{font-size:13.5px;color:#a1a1a6;line-height:1.4}
 @media(max-width:900px){.eco,.ltdg{grid-template-columns:repeat(2,minmax(0,1fr))}.eco:before{display:none}}
 @media(max-width:560px){.eco,.ltdg{grid-template-columns:1fr}}
+.invh{margin:34px 0 12px;font-size:15px;font-weight:600;background:linear-gradient(100deg,#7CC7E8,#9b98ff);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
+.inv2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.inv{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px;border-radius:22px;text-decoration:none;color:#f5f5f7;background:linear-gradient(115deg,color-mix(in srgb,var(--c) 10%,transparent),rgba(14,14,18,.7));border:1px solid color-mix(in srgb,var(--c) 38%,transparent);transition:border-color .25s,transform .25s,box-shadow .25s}
+.inv:hover{border-color:var(--c);transform:translateY(-2px);box-shadow:0 18px 44px -24px var(--c)}
+.inv b{display:block;font-size:17px;font-weight:600;letter-spacing:-.02em}.inv small{display:block;margin-top:4px;font-size:13.5px;color:#a1a1a6;line-height:1.4}
+.inv i{font-style:normal;font-size:22px;color:var(--c);flex:none}
+@media(max-width:700px){.inv2{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -406,7 +413,8 @@ h2:not(:has(.grad)){background:linear-gradient(180deg,#fff 30%,#b9b9c0);-webkit-
 <a href="matriz.html" data-n="2"><small>NIVEL 2</small><b>Comprenderlo</b><p>La Matriz: tu avatar en el centro y las 578 fichas de los cuatro mapas alrededor. Ves qué entra en juego en cada paso y cómo se conecta.</p><span>Abrir la Matriz →</span></a>
 <a href="https://hdr-rvyg.netlify.app/plataforma/#mimapa" data-n="3"><small>NIVEL 3</small><b>Ver tus patrones</b><p>Mi registro: lo que se repite, lo que cambia y tus excepciones a lo largo del tiempo.</p><span>Ver Mi registro ↗</span></a>
 </div>
-<p style="font-size:14px;color:var(--soft);margin-top:14px">¿Investigas o inviertes? <a href="https://hdr-rvyg.netlify.app/ontologia/">La ontología que sostiene HDR ↗</a></p>
+<p class="invh">¿Investigas o inviertes?</p>
+<div class="inv2"><a class="inv" href="https://hdr-rvyg.netlify.app/ontologia/" style="--c:#7CC7E8"><span><b>La ontología que sostiene HDR</b><small>Para investigadores e inversores: los 4 mapas, sus 12 submapas y los estudios que orientan su diseño.</small></span><i aria-hidden="true">↗</i></a><a class="inv" href="https://hdr-rvyg.netlify.app/ontologia/investigacion/" style="--c:#B7A6FF"><span><b>Mapa integral de investigación</b><small>Las fichas de los 4 mapas y los 12 submapas, todas conectadas en una pantalla.</small></span><i aria-hidden="true">↗</i></a></div>
 </div></section>
 
 <section id="ecosistema"><div class="w">
