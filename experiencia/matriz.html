@@ -252,6 +252,17 @@ textarea:focus,input[type=text]:focus{outline:0;border-color:color-mix(in srgb,v
 @keyframes brt{0%{content:''}}
 .ret{padding:10px 0;border-top:1px solid #ffffff12}.ret:first-of-type{border-top:0}.ret p{margin:0 0 8px;font-size:13.5px}.ret .ok{color:#cfe9f3}
 .ret input{margin-bottom:8px}
+.entry .ehd{padding:20px 20px 6px}
+.entry .ehd .tag{margin:0}.entry .ehd h1{margin:12px 0 6px}.entry .ehd .q{margin:0 0 4px;font-size:15px}
+.entry .field{position:relative;display:block;margin:12px 14px 16px;border-radius:18px;background:rgba(255,255,255,.045);border:1px solid rgba(124,199,232,.35);box-shadow:inset 0 2px 10px rgba(0,0,0,.35);cursor:text;transition:border-color .2s,box-shadow .2s,background .2s}
+.entry .field:hover{border-color:rgba(124,199,232,.6);background:rgba(255,255,255,.06)}
+.entry .field:focus-within{border-color:#7CC7E8;background:rgba(124,199,232,.06);box-shadow:inset 0 2px 10px rgba(0,0,0,.35),0 0 0 4px rgba(124,199,232,.15)}
+.entry .flab{position:absolute;left:16px;top:-9px;padding:0 8px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#7CC7E8;background:#14141a;border-radius:6px}
+.entry .caret{position:absolute;left:19px;top:22px;width:2px;height:22px;border-radius:2px;background:#7CC7E8;box-shadow:0 0 8px #7CC7E8;animation:blink 1.05s steps(1) infinite;pointer-events:none}
+.entry .field:focus-within .caret,.entry .field.has .caret{display:none}
+.entry textarea.big{padding:20px 18px 14px 26px!important;min-height:120px}
+.entry .field:focus-within textarea.big{padding-left:18px!important}
+@keyframes blink{50%{opacity:0}}
 /* === CUADRO DE ENTRADA · manual de marca HDR === */
 .entry{position:relative;border:0!important;border-radius:28px;padding:6px 6px 18px;background:radial-gradient(120% 70% at 0% 0%,rgba(60,200,203,.16),transparent 55%),radial-gradient(120% 70% at 100% 100%,rgba(155,152,255,.18),transparent 55%),linear-gradient(170deg,rgba(26,26,34,.92),rgba(9,9,13,.94))!important;box-shadow:0 30px 90px -40px rgba(124,199,232,.55),0 0 0 1px rgba(255,255,255,.04) inset!important;isolation:isolate}
 .entry:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.2px;background:conic-gradient(from var(--a,0deg),#7CC7E8,#3cc8cb,#9b98ff,#B7A6FF,#ffffff22,#7CC7E8);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 9s linear infinite;z-index:-1;opacity:.85}
@@ -371,8 +382,7 @@ const echo=()=>st.text?`<div class="echo">«${esc(st.text)}»</div>`:'';
 let lim={};
 function renderLeft(){const i=st.phase,p=PH[i],L=$('#left');L.style.setProperty('--c',p.c);const mi=momOf(i),M=MOM[mi],sub=M[1].filter(x=>order().includes(x)),head=`${st.safety?safeBox():''}<span class="tag" style="--c:${p.c}">${mi+1} · ${M[0].toUpperCase()} · ${p.n} ${sub.indexOf(i)+1} de ${sub.length}</span><h1>${p.k==='rec'?'¿Qué ocupa tu <span class="grad">atención</span> ahora?':p.q}</h1>`;let h='';
  const cl=lim[i]===undefined?7:lim[i];
- if(p.k==='rec')h=`${head}<p class="q">Escríbelo con tus palabras. Puedes parar cuando quieras.</p>
- <div class="entry"><textarea class="big" id="tx" maxlength="800" placeholder="Algo que ha pasado, que piensas, que sientes, que recuerdas o que imaginas…">${esc(st.text)}</textarea><hr><div class="in">
+ if(p.k==='rec')h=`<div class="entry"><div class="ehd">${head}<p class="q">Escríbelo con tus palabras. Puedes parar cuando quieras.</p></div><label class="field" for="tx"><span class="flab">Escribe aquí</span><span class="caret" aria-hidden="true"></span><textarea class="big" id="tx" maxlength="800" placeholder="Algo que ha pasado, que piensas, que sientes, que recuerdas o que imaginas…">${esc(st.text)}</textarea></label><hr><div class="in">
  <p class="hint">Si te ayuda, marca qué es<em>varias o ninguna</em></p><div class="chips" id="helps">${HELPS.map((x,j)=>`<button type="button" class="chip" style="--c:${MAPS[x[1]].c}" data-h="${j}" aria-pressed="${st.helps.includes(j)}">${x[0]}</button>`).join('')}</div>
  <p class="hint">¿Cuándo?</p><div class="chips" id="when">${['Aún no ha pasado','Está pasando','Ya ha pasado'].map(w=>`<button type="button" class="chip" data-w="${w}" aria-pressed="${st.when===w}">${w}</button>`).join('')}</div>
  <label class="opt2"><input type="checkbox" id="fast" ${st.fast?'checked':''}><span>HDR One · recorrido rápido<small>5 pasos en lugar de 7.</small></span></label>
@@ -623,8 +633,11 @@ function buildHead(tx){const img=tx.image,W=img.width,H=img.height,c=document.cr
    float l=.35+.65*max(0.,dot(N,normalize(vec3(.4,.7,.8))));float band=pow(.5+.5*sin(vY*9.-t*1.1+vO.x*3.),10.);float band2=pow(.5+.5*sin(vY*-6.+vO.z*5.-t*.7),12.);
    vec3 holo=mix(vec3(.45,.86,.92),vec3(.66,.6,1.),.5+.5*vO.y)*(.22+fr*1.15+band*.5)*l+vec3(.62,.55,1.)*band2*.35;
    vec3 img=c.rgb*1.25+vec3(.62,.55,1.)*band*.25;float ia=c.a*side;
-   vec3 col=mix(holo,img,ia);float al=max(ia,clamp(.5+fr*.5+band*.15,0.,.94));if(!gl_FrontFacing){col=holo*.45;al=.55;}
+   vec3 core=vec3(.55,.75,1.)*(.35+.25*sin(t*1.3+vY*4.))*(1.-fr)*.55;vec3 col=mix(holo+core,img,ia);float al=max(ia,clamp(.5+fr*.5+band*.15,0.,.94));if(!gl_FrontFacing){col=holo*.45;al=.55;}
    gl_FragColor=vec4(col,al*fade);}`});
+ {const cv=document.createElement('canvas');cv.width=cv.height=256;const x2=cv.getContext('2d'),gr=x2.createRadialGradient(128,128,0,128,128,128);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.2,'rgba(190,220,255,.75)');gr.addColorStop(.5,'rgba(155,152,255,.25)');gr.addColorStop(1,'rgba(0,0,0,0)');x2.fillStyle=gr;x2.fillRect(0,0,256,256);const gt=new T.CanvasTexture(cv);
+  const mk=(sx,y,o)=>{const sp=new T.Sprite(new T.SpriteMaterial({map:gt,color:0xbfd8ff,transparent:true,opacity:o,blending:T.AdditiveBlending,depthWrite:false,depthTest:false}));sp.scale.set(sx,sx,1);sp.position.set(0,y,0);sp.renderOrder=25;return sp};
+  const brain=mk(1.25,.42,.75),heart=mk(.9,-.75,.0);faceG.add(brain);faceG.add(heart);holo.userData.glows=[brain,heart]}
  holo.geometry.dispose();holo.geometry=g;holo.material=m;holo.renderOrder=20;holo.rotation.set(0,0,0);holo.visible=true}
 function buildCloud(img){const W=img.width,H=img.height,c=document.createElement('canvas'),st2=6;c.width=W;c.height=H;const x=c.getContext('2d');x.drawImage(img,0,0);const d=x.getImageData(0,0,W,H).data;const P=[],Cc=[],A=[];
  for(let v=0;v<H;v+=st2)for(let u=0;u<W;u+=st2){const o=(v*W+u)*4;if(d[o+3]<90)continue;const r=d[o]/255,g=d[o+1]/255,b=d[o+2]/255,L=.3*r+.59*g+.11*b;if(L<.08)continue;const px=(u/W-.5)*1.6,py=(.5-v/H)*2.02,cv=Math.sqrt(Math.max(0,1-(px/.82)**2)),pz=.3*cv+L*.12;
@@ -635,7 +648,7 @@ function buildCloud(img){const W=img.width,H=img.height,c=document.createElement
 function focusId(id){const f=byId[id];if(f)tRotY=-MAPS[f.k].lon*Math.PI/180}
 let t0=performance.now();function loop(){requestAnimationFrame(loop);if(document.hidden)return;const t=(performance.now()-t0)/1000;
  if(auto&&!drag&&!st.intro)tRotY+=.0009;rotY+=(tRotY-rotY)*.05;dist+=(tDist-dist)*.04;root.rotation.y=rotY;root.rotation.x+=(rotX-root.rotation.x)*.08;
- look.lerp(tLook,.04);if(st.intro)cam.position.set(look.x+Math.sin(t*.3)*.2,look.y+Math.sin(t*.21)*.06,look.z+dist);else cam.position.set(look.x,look.y,look.z+dist);cam.lookAt(look);if(holo){hFade+=(1-hFade)*.045;holo.material.uniforms.t.value=t;holo.material.uniforms.fade.value=1-.3*Math.min(1,avatar.userData.mat.uniforms.op.value*1.6)}
+ look.lerp(tLook,.04);if(st.intro)cam.position.set(look.x+Math.sin(t*.3)*.2,look.y+Math.sin(t*.21)*.06,look.z+dist);else cam.position.set(look.x,look.y,look.z+dist);cam.lookAt(look);if(holo){hFade+=(1-hFade)*.045;if(holo.userData.glows){const[bg,hg]=holo.userData.glows,bo=avatar.userData.mat.uniforms.op.value,pu=.5+.5*Math.sin(t*1.6);bg.material.opacity=.75+.25*pu;bg.scale.setScalar(1.55+.18*pu);hg.material.opacity=Math.min(.6,bo*.9)*(.7+.3*Math.sin(t*1.6+1.2))}holo.material.uniforms.t.value=t;holo.material.uniforms.fade.value=1-.3*Math.min(1,avatar.userData.mat.uniforms.op.value*1.6)}
  if(dust)dust.rotation.y=t*.02;const U=avatar.userData;U.mat.uniforms.t.value=t;U.mat.uniforms.b.value=breath?.25+.2*Math.sin(t*1.1):0;U.mat.uniforms.op.value+=((U.opT||0)-U.mat.uniforms.op.value)*.04;U.rib.forEach(m=>m.uniforms.t.value+=.016);
  const b=1+Math.sin(t*(breath?1.1:2.2))*(breath?.03:.01);avatar.scale.set(BS,BS*b,BS);
  Object.values(zoneM).forEach(ms=>ms.forEach(m=>{if(m.material.opacity>0)m.scale.setScalar(1+Math.sin(t*3)*.25)}));
@@ -646,6 +659,7 @@ $('#coach').addEventListener('click',e=>{if(e.target.closest('[data-coach]')){$(
 $('#listb').onclick=()=>{$('#main').classList.add('showR');$('#right').scrollIntoView({behavior:'smooth'})};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closePop();$('#main').classList.remove('showR')}if(document.activeElement===$('#gl')){if(e.key==='ArrowLeft')tRotY-=.3;if(e.key==='ArrowRight')tRotY+=.3;if(e.key==='ArrowUp')rotX=Math.max(-1.35,rotX-.2);if(e.key==='ArrowDown')rotX=Math.min(1.35,rotX+.2)}});
 $('#gl').tabIndex=0;
+document.addEventListener('input',e=>{if(e.target.id==='tx'){const f=e.target.closest('.field');f&&f.classList.toggle('has',!!e.target.value)}});
 /* ---------- ARRANQUE ---------- */
 $('#left').innerHTML='<p class="empty">Cargando las 578 fichas…</p>';
 Promise.all([fetch('matriz-datos.json').then(r=>r.json()),fetch('cuerpo.json').then(r=>r.json()).catch(()=>[])]).then(([d,bd])=>{DATA=d;BODY=bd;build();
