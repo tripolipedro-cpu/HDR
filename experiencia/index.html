@@ -267,6 +267,19 @@ h2:not(:has(.grad)){background:linear-gradient(180deg,#fff 30%,#b9b9c0);-webkit-
 .per2 figcaption span{font-size:13.5px;color:#a1a1a6;line-height:1.3}.per2 figcaption b{display:block;color:#fff;font-size:15px;font-weight:600}
 .per2 .ring{transform-origin:220px 220px;animation:rot 60s linear infinite}.per2 .ring.r2{animation-duration:40s;animation-direction:reverse}
 @media(prefers-reduced-motion:reduce){.per2 .ring{animation:none}}
+.per3{margin:0;padding:22px;border-radius:28px;background:linear-gradient(165deg,rgba(255,255,255,.06),rgba(255,255,255,.015));border:1px solid #ffffff14;display:grid;gap:6px}
+.p3t{margin:0 0 10px;font-size:15px;font-weight:600;color:#d2d2d7}
+.p3r{display:grid;grid-template-columns:120px 1fr;gap:18px;align-items:center;padding:14px;border-radius:20px;background:linear-gradient(165deg,color-mix(in srgb,var(--c) 9%,transparent),rgba(10,10,14,.6));border:1px solid color-mix(in srgb,var(--c) 22%,#ffffff0d)}
+.p3r.hdr{border-color:#b7a6ff66;box-shadow:0 20px 60px -30px #9b98ff}
+.p3g{width:120px;height:120px;display:block}
+.p3x small{display:block;font-size:12px;font-weight:600;color:var(--c);opacity:.9;margin-bottom:2px}
+.p3x b{display:block;font-size:17px;font-weight:600;color:#fff;letter-spacing:-.01em;line-height:1.25}
+.p3x span{display:block;font-size:13.5px;color:#a1a1a6;margin-top:4px;line-height:1.4}
+.p3x em{display:inline-flex;margin-top:8px;font-style:normal;font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:999px;color:#000;background:var(--c)}
+.p3r:first-of-type .p3x em{background:#ffffff22;color:#fff}
+.p3m{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}.p3m i{font-style:normal;font-size:11.5px;font-weight:600;color:#fff;padding:3px 8px 3px 6px;border-radius:999px;border:1px solid color-mix(in srgb,var(--m) 45%,transparent);display:inline-flex;align-items:center;gap:5px}.p3m i:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--m)}
+.p3a{display:block;text-align:center;font-style:normal;font-size:12px;color:#86868b;padding:2px 0}.p3a:before{content:"↓ "}
+@media(max-width:520px){.p3r{grid-template-columns:92px 1fr;gap:12px}.p3g{width:92px;height:92px}}
 </style>
 </head>
 <body>
@@ -309,9 +322,13 @@ h2:not(:has(.grad)){background:linear-gradient(180deg,#fff 30%,#b9b9c0);-webkit-
 <div><i>4</i><span><b>Cada vez lo ves antes</b><p>Al repetirlo, reconoces tus patrones y los ves venir sin necesidad de la app.</p></span></div>
 </div>
 </div>
-<figure class="per2" aria-label="El perímetro de atención: en automático ves unas pocas piezas; si te paras, algunas más; con HDR, las 578 fichas de los cuatro mapas">
-<svg viewBox="0 0 440 440" id="perSvg"></svg>
-<figcaption><div style="--c:#ffffff"><i></i><span><b>En automático</b>Lo primero que aparece</span></div><div style="--c:#7CC7E8"><i></i><span><b>Si te paras</b>Un poco más</span></div><div style="--c:#B7A6FF"><i></i><span><b>Con HDR</b>4 mapas · 12 submapas · 578 fichas</span></div></figcaption>
+<figure class="per3" aria-label="El mismo momento visto con tres perímetros de atención: en automático ves 2 o 3 piezas y reaccionas; si te paras ves algunas más; con HDR tienes delante las 578 fichas de los cuatro mapas y eliges.">
+<p class="p3t">El mismo momento, <span class="grad">tres perímetros</span></p>
+<div class="p3r" style="--c:#ffffff"><svg class="p3g" data-lvl="0" viewBox="0 0 120 120"></svg><div class="p3x"><small>1 · En automático</small><b>Ves 2 o 3 piezas</b><span>Lo primero que aparece decide por ti.</span><em>Reaccionas</em></div></div>
+<i class="p3a" aria-hidden="true">amplías el perímetro</i>
+<div class="p3r" style="--c:#7CC7E8"><svg class="p3g" data-lvl="1" viewBox="0 0 120 120"></svg><div class="p3x"><small>2 · Si te paras</small><b>Ves algunas más</b><span>Te das un respiro y aparece algo de contexto.</span><em>Respondes con algo más de margen</em></div></div>
+<i class="p3a" aria-hidden="true">amplías el perímetro</i>
+<div class="p3r hdr" style="--c:#B7A6FF"><svg class="p3g" data-lvl="2" viewBox="0 0 120 120"></svg><div class="p3x"><small>3 · Con HDR</small><b>Ves lo que participa en los 4 mapas</b><span>De 578 fichas se encienden las que están en juego.</span><div class="p3m"><i style="--m:#e5e5ea">Observo</i><i style="--m:#7CC7E8">Pienso</i><i style="--m:#C3A6FF">Siento</i><i style="--m:#6ee0b0">Hago</i></div><em>Eliges</em></div></div>
 </figure></div>
 </div>
 </div></section>
@@ -395,7 +412,7 @@ h2:not(:has(.grad)){background:linear-gradient(180deg,#fff 30%,#b9b9c0);-webkit-
 </div></section>
 
 <footer><div class="w">
-<div class="fl"><a href="https://hdr-rvyg.netlify.app/plataforma/">Plataforma</a><a href="https://hdr-rvyg.netlify.app/ontologia/">La ontología</a><a href="/">Web de HDR</a><a href="matriz.html">La Matriz</a><a href="https://hdr-rvyg.netlify.app/datos/">Tus datos y privacidad</a><a href="/aviso-legal/">Aviso legal</a></div>
+<div class="fl"><a href="https://hdr-rvyg.netlify.app/plataforma/">Plataforma</a><a href="https://hdr-rvyg.netlify.app/ontologia/">La ontología</a><a href="https://hdr-rvyg.netlify.app/">Web de HDR</a><a href="matriz.html">La Matriz</a><a href="https://hdr-rvyg.netlify.app/datos/">Tus datos y privacidad</a><a href="/aviso-legal/">Aviso legal</a></div>
 <p style="font-size:13px;color:var(--soft)">© 2026 MT HDR Tech SL · Human Digital Redesign · Barcelona. Todos los derechos reservados. HDR es una herramienta de autoobservación: no ofrece diagnóstico ni sustituye a un profesional. Si estás en crisis, llama al 112, al 024 o, si sufres violencia de pareja, al 016 (España).</p>
 <p class="legal" style="font-size:12px;color:#86868b;line-height:1.6;margin-top:10px">Titular: <b style="color:#d2d2d7;font-weight:600">MT HDR Tech, S.L.</b> · NIF B56640014 · C/ Antoni de Capmany, 65, puerta 2, 08028 Barcelona · Registro Mercantil de Barcelona, tomo 49019, folio 133, hoja B-604712 · <a href="/aviso-legal/" style="color:#7CC7E8">Aviso legal completo</a></p>
 </div></footer>
@@ -465,14 +482,16 @@ document.querySelectorAll('section h2,section .ey,section .lead,.val>*,.arch>div
   x.globalAlpha=1;x.globalCompositeOperation='source-over'}
  draw()}}
 </script><script>
-{const g=document.getElementById('perSvg');if(g){const NS='http://www.w3.org/2000/svg',C=['#e5e5ea','#7CC7E8','#C3A6FF','#6ee0b0'],cnt=[64,158,128,228];let h='<defs><radialGradient id="pg"><stop offset="0" stop-color="#9b98ff" stop-opacity=".35"/><stop offset=".6" stop-color="#3cc8cb" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient><filter id="pb"><feGaussianBlur stdDeviation="2.2"/></filter></defs><circle cx="220" cy="220" r="210" fill="url(#pg)"/>';
- // anillo exterior: las 578 fichas, por mapa
- let k=0,o='';cnt.forEach((n,m)=>{for(let j=0;j<n;j++){const t=k++/578*Math.PI*2,rr=168+((k*37)%5)*7,x=220+Math.cos(t)*rr,y=220+Math.sin(t)*rr;o+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(1.3+(k%3)*.45).toFixed(2)}" fill="${C[m]}" opacity="${(.55+(k%4)*.12).toFixed(2)}"/>`}});
- h+=`<g class="ring r3"><circle cx="220" cy="220" r="182" fill="none" stroke="#B7A6FF" stroke-opacity=".25"/>${o}</g>`;
- let m2='';for(let j=0;j<40;j++){const t=j/40*Math.PI*2,x=220+Math.cos(t)*112,y=220+Math.sin(t)*112;m2+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.4" fill="#7CC7E8" opacity=".85"/>`}
- h+=`<g class="ring r2"><circle cx="220" cy="220" r="112" fill="none" stroke="#7CC7E8" stroke-opacity=".35" stroke-dasharray="2 6"/>${m2}</g>`;
- let m1='';for(let j=0;j<7;j++){const t=j/7*Math.PI*2-.4,x=220+Math.cos(t)*44,y=220+Math.sin(t)*44;m1+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.6" fill="#fff"/>`}
- h+=`<circle cx="220" cy="220" r="58" fill="#ffffff0a" stroke="#ffffff55"/>${m1}<circle cx="220" cy="220" r="10" fill="#fff" filter="url(#pb)" opacity=".8"/><circle cx="220" cy="220" r="4" fill="#fff"/>`;
- g.innerHTML=h}}
+{const M=['#e5e5ea','#7CC7E8','#C3A6FF','#6ee0b0'];document.querySelectorAll('.p3g').forEach(g=>{const L=+g.dataset.lvl,N=24,st=120/N,c=60,R=[9,22,58][L];let h='';
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++){const px=st/2+x*st,py=st/2+y*st,d=Math.hypot(px-c,py-c),q=(px<c?0:1)+(py<c?0:2),col=M[q];const inside=d<=R;
+  const sv=Math.sin(x*12.9898+y*78.233+L*3.1)*43758.5453,seed=sv-Math.floor(sv);let on=false,fill='#ffffff',op=.12,r=1.05;
+  if(L===0){on=(x===12&&y===11)||(x===11&&y===13)||(x===13&&y===12)}
+  else if(L===1){on=inside&&seed<.3}
+  else{on=seed<.1;fill=col;op=.3}
+  if(L<2&&inside){op=.22}
+  if(on){h+=`<circle cx="${px}" cy="${py}" r="2.3" fill="${L===2?col:L===1?'#7CC7E8':'#fff'}"/><circle cx="${px}" cy="${py}" r="4.6" fill="${L===2?col:L===1?'#7CC7E8':'#fff'}" opacity=".18"/>`}else h+=`<circle cx="${px}" cy="${py}" r="${r}" fill="${fill}" opacity="${op}"/>`}
+ h+=`<circle cx="60" cy="60" r="${R}" fill="none" stroke="${['#ffffff','#7CC7E8','#B7A6FF'][L]}" stroke-width="1.2" stroke-dasharray="${L===2?'0':'3 3'}" opacity=".7"/>`;
+ if(L===2)h+=`<line x1="60" y1="4" x2="60" y2="116" stroke="#fff" opacity=".08"/><line x1="4" y1="60" x2="116" y2="60" stroke="#fff" opacity=".08"/>`;
+ g.innerHTML=h})}
 </script></body>
 </html>
