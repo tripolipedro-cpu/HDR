@@ -278,6 +278,22 @@ textarea:focus,input[type=text]:focus{outline:0;border-color:color-mix(in srgb,v
 .js em{font-style:normal;font-size:12px;color:#8e8e9c;align-self:center}
 .jh{display:flex;align-items:baseline;gap:8px;margin-top:8px;padding:12px 14px;border-radius:16px;background:linear-gradient(100deg,rgba(124,199,232,.12),rgba(155,152,255,.12));border:1px solid #9b98ff44}
 .jh span{font-size:13px;font-weight:600;color:#cfcfe0;flex:1}.jh b{font-size:24px;font-weight:700;background:linear-gradient(100deg,#7CC7E8,#B7A6FF);-webkit-background-clip:text;background-clip:text;color:transparent}.jh small{font-size:12px;color:#8e8e9c}
+.brandx{display:flex;align-items:center;gap:12px}
+.logo span{display:flex;flex-direction:column;line-height:1.05}.logo span small{font-size:10px;font-weight:700;letter-spacing:.16em;color:#8e8e9c}
+.logo span{font-size:16px;font-weight:650;letter-spacing:-.02em;background:linear-gradient(100deg,#fff,#cfd9ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo span small{-webkit-text-fill-color:#8e8e9c}
+.demob{display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:0 14px 0 6px;border-radius:999px;border:1px solid #9b98ff66;background:linear-gradient(165deg,rgba(155,152,255,.22),rgba(124,199,232,.08));color:#fff;font:600 13px/1 -apple-system,BlinkMacSystemFont,Inter,sans-serif;cursor:pointer;box-shadow:0 8px 24px -12px #9b98ff;transition:transform .2s,box-shadow .2s}
+.demob:hover{transform:translateY(-1px);box-shadow:0 12px 30px -10px #9b98ff}
+.demob .pl{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;font-size:9px;color:#000;background:linear-gradient(135deg,#7CC7E8,#B7A6FF);padding-left:2px}
+.demobar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:400;display:flex;align-items:center;gap:14px;width:min(860px,94vw);padding:12px 14px 12px 16px;border-radius:20px;background:linear-gradient(165deg,rgba(40,30,60,.92),rgba(12,12,16,.94));border:1px solid #b7a6ff88;box-shadow:0 20px 60px -20px #9b98ff;backdrop-filter:blur(20px);overflow:hidden;animation:rise .4s both}
+.demobar .lv{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:800;letter-spacing:.12em;color:#000;background:linear-gradient(100deg,#7CC7E8,#B7A6FF);padding:6px 10px;border-radius:999px;white-space:nowrap}
+.demobar .lv i{width:7px;height:7px;border-radius:50%;background:#ff4d6d;animation:blink 1s steps(1) infinite}
+.demobar .dtx{flex:1;min-width:0}.demobar .dtx b{display:block;font-size:13px;color:#cfcfe0;font-weight:600}.demobar .dtx span{display:block;font-size:15px;color:#fff;font-weight:550;margin-top:2px}
+.demobar button{min-height:34px;padding:0 14px;border-radius:999px;border:1px solid #ffffff2a;background:#ffffff10;color:#fff;font:600 13px/1 inherit;cursor:pointer;white-space:nowrap}
+.demobar #dpause[data-end]{background:linear-gradient(100deg,#7CC7E8,#B7A6FF);color:#000;border:0}
+.demobar .dprog{position:absolute;left:0;right:0;bottom:0;height:3px;background:#ffffff10}.demobar .dprog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7CC7E8,#B7A6FF);transition:width .8s}
+body.indemo #left{pointer-events:none}
+@media(max-width:760px){.demobar{top:auto;bottom:12px;flex-wrap:wrap}.demobar .dtx{flex-basis:100%;order:-1}.demob{padding:0 10px 0 5px}.logo span small{display:none}}
 /* === CUADRO DE ENTRADA · manual de marca HDR === */
 .entry{position:relative;border:0!important;border-radius:28px;padding:6px 6px 18px;background:radial-gradient(120% 70% at 0% 0%,rgba(60,200,203,.16),transparent 55%),radial-gradient(120% 70% at 100% 100%,rgba(155,152,255,.18),transparent 55%),linear-gradient(170deg,rgba(26,26,34,.92),rgba(9,9,13,.94))!important;box-shadow:0 30px 90px -40px rgba(124,199,232,.55),0 0 0 1px rgba(255,255,255,.04) inset!important;isolation:isolate}
 .entry:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.2px;background:conic-gradient(from var(--a,0deg),#7CC7E8,#3cc8cb,#9b98ff,#B7A6FF,#ffffff22,#7CC7E8);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 9s linear infinite;z-index:-1;opacity:.85}
@@ -324,7 +340,7 @@ h1 .grad{-webkit-text-fill-color:transparent}
 <body>
 <div class="app">
 <header>
-<a class="logo" href="index.html" title="Volver al inicio"><i>∞</i>La Matriz</a>
+<div class="brandx"><a class="logo" href="index.html" title="Volver al inicio"><i>∞</i><span><small>HDR</small>La Matriz</span></a><button type="button" class="demob" id="demob" aria-label="Ver una demo completa con un ejemplo"><span class="pl" aria-hidden="true">▶</span>Ver demo</button></div>
 <nav class="phases" id="phases" aria-label="Fases del recorrido"></nav>
 <div class="hdr-r"><button class="pill tabs r" id="openR">En juego</button></div>
 </header>
@@ -334,7 +350,7 @@ h1 .grad{-webkit-text-fill-color:transparent}
 <canvas id="gl" aria-label="Esfera 3D con tu avatar en el centro y las fichas de los cuatro mapas alrededor. Arrastra para girarla y toca una ficha para ver qué es."></canvas>
 <div class="count" id="count"></div>
 <div class="camlbl" id="cam"></div>
-<div class="tip" id="tip"></div><div class="pop" id="pop" role="dialog" aria-label="Ficha"></div><div class="coach" id="coach" hidden><b>Así se usa la Matriz</b><ol><li><i>1</i>Arrastra para girar la esfera</li><li><i>2</i>Toca un punto para abrir su ficha</li><li><i>3</i>Escribe a la izquierda lo que ocupa tu atención</li></ol><button class="pill pri" data-coach="1">Entendido</button></div><button class="pill listb" id="listb" aria-label="Ver las fichas en juego como lista">Ver en lista</button>
+<div class="tip" id="tip"></div><div class="demobar" id="demobar" hidden role="status" aria-live="polite"><span class="lv"><i></i>MODO DEMO</span><div class="dtx"><b id="dtitle">Ejemplo: «No me siento suficiente en el trabajo»</b><span id="dcap">Preparando…</span></div><div class="dprog"><i id="dprog"></i></div><button type="button" id="dpause">Pausa</button><button type="button" id="dexit">Salir</button></div><div class="pop" id="pop" role="dialog" aria-label="Ficha"></div><div class="coach" id="coach" hidden><b>Así se usa la Matriz</b><ol><li><i>1</i>Arrastra para girar la esfera</li><li><i>2</i>Toca un punto para abrir su ficha</li><li><i>3</i>Escribe a la izquierda lo que ocupa tu atención</li></ol><button class="pill pri" data-coach="1">Entendido</button></div><button class="pill listb" id="listb" aria-label="Ver las fichas en juego como lista">Ver en lista</button>
 <div class="hud"><div class="legend"><span><i style="background:#e5e5ea"></i>Observo</span><span><i style="background:#C3A6FF"></i>Siento</span><span><i style="background:#7CC7E8"></i>Pienso</span><span><i style="background:#6ee0b0"></i>Hago</span></div><div class="dens" id="dens"></div></div>
 <div class="pause" id="pause"><div><p id="pauseTxt">Suelta las palabras.</p><span style="color:var(--muted)">Nota tu respiración. No hace falta explicar nada.</span></div></div>
 <div class="nogl" id="nogl">Tu navegador no puede mostrar la esfera 3D. Puedes hacer el recorrido igual: todo lo que entra en juego aparece en la lista.</div>
@@ -448,7 +464,7 @@ function dlAll(){const r=reg();const t='HDR · Mi registro\n\n'+r.map(m=>`${new 
 function retomar(){const r=reg().filter(m=>m.t!==st.savedAt).slice(-3).reverse();if(!r.length)return'';
  return`<div class="prod" style="--c:#B7A6FF"><small>RETOMAR · ¿QUÉ HA PASADO DESPUÉS?</small>${r.map(m=>`<div class="ret"><p>«${esc(String(m.text).slice(0,90))}${m.text.length>90?'…':''}» <span style="color:var(--muted)">· ${new Date(m.t).toLocaleDateString('es-ES',{day:'numeric',month:'short'})}</span></p>${m.despues?`<p class="ok">Después: ${esc(m.despues)}</p>`:`<input type="text" data-ret="${m.t}" placeholder="Lo que esperaba y lo que ha pasado…"><button class="pill" data-rs="${m.t}">Guardar</button>`}</div>`).join('')}</div>`}
 function saveRet(t,v){try{const r=reg();const m=r.find(x=>x.t===+t);if(m&&v.trim()){m.despues=v.trim().slice(0,300);localStorage.setItem('hdr-registro',JSON.stringify(r));track('retomar')}}catch(e){}renderLeft()}
-function save(){try{if(!localStorage.getItem('hdr-consent')){st.askConsent=true;renderLeft();return}}catch(e){}st.askConsent=false;if(st.safety){alert('Por seguridad, este momento no se guarda.');return}track('guardar');try{const r=reg();st.savedAt=Date.now();r.push({t:st.savedAt,text:st.text,ids:active().map(f=>f.id)});localStorage.setItem('hdr-registro',JSON.stringify(r.slice(-60)));st.saved=true}catch(e){alert('Este navegador no permite guardar. Puedes descargar tu momento.')}renderLeft()}
+function save(){if(st.demo){toast('En la demo no se guarda nada.');return}try{if(!localStorage.getItem('hdr-consent')){st.askConsent=true;renderLeft();return}}catch(e){}st.askConsent=false;if(st.safety){alert('Por seguridad, este momento no se guarda.');return}track('guardar');try{const r=reg();st.savedAt=Date.now();r.push({t:st.savedAt,text:st.text,ids:active().map(f=>f.id)});localStorage.setItem('hdr-registro',JSON.stringify(r.slice(-60)));st.saved=true}catch(e){alert('Este navegador no permite guardar. Puedes descargar tu momento.')}renderLeft()}
 function reset(){Object.assign(st,{ai:{},aiRead:[],aiResp:null,aiQ:'',aiUsed:{},safety:false,text:'',helps:[],when:'',sure:'',guess:'',lens:'',elijo:'',A:{h:'',a:'',c:'',k:''},B:{h:'',a:'',c:'',k:''},crit:'',marks:{},det:{},sel:null,saved:false,savedAt:0,max:0});lim={};changed();go(0)}
 /* eventos panel izquierdo */
 $('#left').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
@@ -680,6 +696,32 @@ $('#listb').onclick=()=>{$('#main').classList.add('showR');$('#right').scrollInt
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closePop();$('#main').classList.remove('showR')}if(document.activeElement===$('#gl')){if(e.key==='ArrowLeft')tRotY-=.3;if(e.key==='ArrowRight')tRotY+=.3;if(e.key==='ArrowUp')rotX=Math.max(-1.35,rotX-.2);if(e.key==='ArrowDown')rotX=Math.min(1.35,rotX+.2)}});
 $('#gl').tabIndex=0;
 document.addEventListener('input',e=>{if(e.target.id==='tx'){const f=e.target.closest('.field');f&&f.classList.toggle('has',!!e.target.value)}});
+/* ---------- DEMO ---------- */
+const DEMO={text:'Hoy, en la reunión de equipo, mi jefa ha elogiado el informe de un compañero y del mío no ha dicho nada. Pienso que no soy suficiente, que no estoy a la altura y que tarde o temprano se van a dar cuenta. Siento un nudo en el estómago, me pongo tenso y me cuesta respirar. Me he quedado callado y he revisado el informe tres veces.',
+ helps:['Un hecho','Un pensamiento','Una emoción'],when:'Ya ha pasado',sure:'Mi jefa ha elogiado el informe de un compañero. Del mío no ha dicho nada.',guess:'Que mi trabajo no vale lo suficiente y que lo van a descubrir.',lens:'Lo que me estoy contando es que, si no me elogian, es porque no valgo.',
+ A:{h:'Callarme y repasar el informe otra vez',a:'Que no valgo lo suficiente',c:'No quedar en evidencia',k:'Ansiedad y noches dándole vueltas'},B:{h:'Pedirle a mi jefa su opinión sobre mi informe',a:'Que todavía no sé lo que piensa',c:'Mi crecimiento y la relación con ella',k:'Una conversación incómoda de cinco minutos'}};
+let demoRun=0,demoPaused=false;
+const dsleep=ms=>new Promise(r=>{let t=0;const iv=setInterval(()=>{if(!demoPaused)t+=100;if(t>=ms||!st.demo){clearInterval(iv);r()}},100)});
+function dcap(t,pct){$('#dcap').textContent=t;if(pct!=null)$('#dprog').style.width=pct+'%'}
+function dmark(n){const l=F.filter(f=>phaseOf(f)===st.phase&&state(f.id)==='det').slice(0,n);if(!l.length){const s2=F.filter(f=>phaseOf(f)===st.phase&&state(f.id)==='sug').slice(0,n);s2.forEach(f=>st.marks[f.id]='ok')}else l.forEach(f=>st.marks[f.id]='ok');changed();renderLeft();const f=l[0]||F.find(x=>st.marks[x.id]==='ok'&&phaseOf(x)===st.phase);if(f){st.sel=f.id;renderRight();focusId(f.id)}}
+async function demo(){const id=++demoRun;reset();st.demo=true;demoPaused=false;$('#demobar').hidden=false;$('#coach').hidden=true;document.body.classList.add('indemo');const ok=()=>st.demo&&demoRun===id;
+ dcap('Una persona escribe lo que ocupa su atención.',4);await dsleep(1800);if(!ok())return;
+ const T=$('#tx');for(let i=1;i<=DEMO.text.length;i+=3){if(!ok())return;while(demoPaused)await dsleep(200);st.text=DEMO.text.slice(0,i);if(T){T.value=st.text;T.closest('.field')&&T.closest('.field').classList.add('has')}await new Promise(r=>setTimeout(r,28))}
+ st.text=DEMO.text;renderLeft();await dsleep(1200);if(!ok())return;
+ dcap('Marca qué es: un hecho, un pensamiento y una emoción. Ya ha pasado.',12);st.helps=HELPS.map((x,j)=>DEMO.helps.includes(x[0])?j:-1).filter(j=>j>=0);st.when=DEMO.when;renderLeft();await dsleep(3200);if(!ok())return;
+ dcap('HDR lee el texto y enciende en la esfera las fichas que participan.',18);st.intro=false;detect();changed();next();await dsleep(4200);if(!ok())return;
+ dcap('Observar · separa lo que vería una cámara de lo que da por hecho.',26);st.sure=DEMO.sure;st.guess=DEMO.guess;detect();changed();renderLeft();await dsleep(5200);if(!ok())return;
+ dcap('Toca las fichas que encajan: se quedan en su recorrido.',32);dmark(2);await dsleep(4800);if(!ok())return;
+ dcap('Sentir · nota el cuerpo antes de explicarlo. Se enciende en el busto.',42);next();await dsleep(2600);if(!ok())return;dmark(3);await dsleep(5200);if(!ok())return;
+ dcap('Pensar · ve el relato que se está contando y las creencias en juego.',54);next();await dsleep(2400);if(!ok())return;st.lens=DEMO.lens;detect();changed();renderLeft();await dsleep(2600);dmark(3);await dsleep(5200);if(!ok())return;
+ dcap('Hacer · aparece su cadena automática: el impulso y lo que lo hace probable.',66);next();await dsleep(2400);if(!ok())return;dmark(2);await dsleep(5600);if(!ok())return;
+ dcap('Elegir · compara la respuesta automática con otra posible y elige desde dónde actuar.',78);next();await dsleep(2400);if(!ok())return;st.elijo='Presencia';st.A=Object.assign({},DEMO.A);st.B=Object.assign({},DEMO.B);renderLeft();await dsleep(7600);if(!ok())return;
+ dcap('Integrar · la ficha de su automatismo y la huella que se guardaría en Mi registro.',90);next();await dsleep(8000);if(!ok())return;
+ dcap('Fin de la demo. Ahora puedes probarlo con lo tuyo.',100);$('#dpause').textContent='Probar con lo mío';$('#dpause').dataset.end='1'}
+function demoExit(){st.demo=false;demoRun++;$('#demobar').hidden=true;document.body.classList.remove('indemo');$('#dpause').textContent='Pausa';delete $('#dpause').dataset.end;reset()}
+$('#demob').onclick=()=>{track('demo');demo()};
+$('#dexit').onclick=demoExit;
+$('#dpause').onclick=()=>{const b=$('#dpause');if(b.dataset.end){demoExit();return}demoPaused=!demoPaused;b.textContent=demoPaused?'Seguir':'Pausa'};
 /* ---------- ARRANQUE ---------- */
 $('#left').innerHTML='<p class="empty">Cargando las 578 fichas…</p>';
 Promise.all([fetch('matriz-datos.json').then(r=>r.json()),fetch('cuerpo.json').then(r=>r.json()).catch(()=>[])]).then(([d,bd])=>{DATA=d;BODY=bd;build();
