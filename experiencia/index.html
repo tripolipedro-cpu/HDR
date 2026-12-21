@@ -280,10 +280,26 @@ h2:not(:has(.grad)){background:linear-gradient(180deg,#fff 30%,#b9b9c0);-webkit-
 .p3m{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}.p3m i{font-style:normal;font-size:11.5px;font-weight:600;color:#fff;padding:3px 8px 3px 6px;border-radius:999px;border:1px solid color-mix(in srgb,var(--m) 45%,transparent);display:inline-flex;align-items:center;gap:5px}.p3m i:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--m)}
 .p3a{display:block;text-align:center;font-style:normal;font-size:12px;color:#86868b;padding:2px 0}.p3a:before{content:"↓ "}
 @media(max-width:520px){.p3r{grid-template-columns:92px 1fr;gap:12px}.p3g{width:92px;height:92px}}
+.eco{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;position:relative}
+.eco:before{content:"";position:absolute;left:4%;right:4%;top:15px;height:2px;border-radius:2px;background:linear-gradient(90deg,#9b98ff,#3cc8cb,#7CC7E8,#B7A6FF);opacity:.6}
+.eco li{position:relative;padding:44px 20px 20px;border-radius:24px;background:linear-gradient(165deg,color-mix(in srgb,var(--c) 14%,transparent),rgba(12,12,16,.75) 60%);border:1px solid color-mix(in srgb,var(--c) 30%,#ffffff10)}
+.eco li:before{content:"";position:absolute;left:20px;top:8px;width:16px;height:16px;border-radius:50%;background:var(--c);box-shadow:0 0 0 5px color-mix(in srgb,var(--c) 22%,transparent),0 0 18px var(--c)}
+.eco small{display:block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--c)}
+.eco b{display:block;font-size:21px;font-weight:600;letter-spacing:-.02em;color:#fff;margin:6px 0}
+.eco p{margin:0 0 14px;font-size:15px;color:#a1a1a6;line-height:1.45}
+.eco a{font-size:14px;font-weight:600;color:var(--c);text-decoration:none}.eco a:hover{text-decoration:underline}
+.ltd{margin-top:28px;padding:22px;border-radius:24px;background:linear-gradient(165deg,rgba(60,200,203,.08),rgba(12,12,16,.7));border:1px solid #3cc8cb33}
+.ltdh{margin:0 0 14px;font-size:15px;font-weight:600;background:linear-gradient(100deg,#7CC7E8,#9b98ff);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
+.ltdg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ltdg div{display:grid;grid-template-columns:30px 1fr;column-gap:10px;align-items:start}
+.ltdg i{grid-row:span 2;font-style:normal;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#3cc8cb1f;border:1px solid #3cc8cb55;color:#7fe1e3;font-size:14px}
+.ltdg b{font-size:15px;color:#fff;font-weight:600}.ltdg span{font-size:13.5px;color:#a1a1a6;line-height:1.4}
+@media(max-width:900px){.eco,.ltdg{grid-template-columns:repeat(2,minmax(0,1fr))}.eco:before{display:none}}
+@media(max-width:560px){.eco,.ltdg{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<nav class="top"><div class="w"><a class="logo" href="#top"><i>∞</i>HDR</a><div class="links"><a href="#por-que">Por qué</a><a href="#valor">Qué ganas</a><a href="#como">Cómo funciona</a><a href="#automatismo">Automatismo</a><a href="#obra">La obra</a><a href="#mapas">Los cuatro mapas</a><a href="#profundidad">Profundidad</a><a href="#principios">Principios</a><a class="cta" href="matriz.html">La Matriz →</a></div></div></nav>
+<nav class="top"><div class="w"><a class="logo" href="#top"><i>∞</i>HDR</a><div class="links"><a href="#por-que">Por qué</a><a href="#valor">Qué ganas</a><a href="#como">Cómo funciona</a><a href="#automatismo">Automatismo</a><a href="#obra">La obra</a><a href="#mapas">Los cuatro mapas</a><a href="#profundidad">Profundidad</a><a href="#ecosistema">Ecosistema</a><a href="#principios">Principios</a><a class="cta" href="matriz.html">La Matriz →</a></div></div></nav>
 
 <header class="hero w" id="top"><div class="aur" aria-hidden="true"><i></i><i></i><i></i></div><canvas id="orbH" aria-hidden="true"></canvas>
 <p class="ey">HDR · Human Digital Redesign</p>
@@ -393,6 +409,18 @@ h2:not(:has(.grad)){background:linear-gradient(180deg,#fff 30%,#b9b9c0);-webkit-
 <p style="font-size:14px;color:var(--soft);margin-top:14px">¿Investigas o inviertes? <a href="https://hdr-rvyg.netlify.app/ontologia/">La ontología que sostiene HDR ↗</a></p>
 </div></section>
 
+<section id="ecosistema"><div class="w">
+<p class="ey">El ecosistema</p>
+<h2>HDR te acompaña <span class="grad">antes, durante y después.</span></h2>
+<p class="lead">Un momento no termina cuando respondes. HDR está en cada fase: para prepararte, para frenar a tiempo y para ver qué ha pasado.</p>
+<ol class="eco">
+<li style="--c:#9b98ff"><small>Antes</small><b>Verdad o ilusión</b><p>Miras lo que das por hecho y ensayas respuestas.</p><a href="https://hdr-rvyg.netlify.app/plataforma/">Ensayar respuestas →</a></li>
+<li style="--c:#3cc8cb"><small>En el momento</small><b>HDR One</b><p>Te das un respiro antes de reaccionar.</p><a href="matriz.html">Mirarlo en la Matriz →</a></li>
+<li style="--c:#7CC7E8"><small>Después</small><b>Revisar</b><p>Comparas lo que esperabas con lo que ha pasado.</p><a href="https://hdr-rvyg.netlify.app/plataforma/">Revisar un momento →</a></li>
+<li style="--c:#B7A6FF"><small>Con el tiempo</small><b>Mi registro</b><p>Ves lo que se repite en ti.</p><a href="https://hdr-rvyg.netlify.app/plataforma/#mimapa">Ver mi registro →</a></li>
+</ol>
+</div></section>
+
 <section id="principios"><div class="w">
 <p class="ey">Principios</p>
 <h2>Diseñado para <span class="grad">tu autonomía.</span></h2>
@@ -404,10 +432,16 @@ h2:not(:has(.grad)){background:linear-gradient(180deg,#fff 30%,#b9b9c0);-webkit-
 <div><b>Sin enganche</b><p>No buscamos que pases más tiempo aquí. El éxito es que sueltes el móvil.</p></div>
 <div><b>Para usarlo fuera</b><p>Lo que ves aquí lo puedes aplicar sin la app. También puedes decidir no usarla.</p></div>
 </div>
+<div class="ltd"><p class="ltdh">Lo que tú decides</p><div class="ltdg">
+<div><i>◎</i><b>Sin cuenta</b><span>Entras y escribes. No te pedimos registrarte.</span></div>
+<div><i>⌂</i><b>Se queda en tu dispositivo</b><span>Lo que guardas vive en tu navegador. No viaja a ningún servidor.</span></div>
+<div><i>✕</i><b>Lo borras cuando quieras</b><span>Puedes descargarlo o borrarlo todo en cualquier momento.</span></div>
+<div><i>+</i><b>No es terapia</b><span>Es una herramienta de autoobservación. No diagnostica ni sustituye a un profesional.</span></div>
+</div></div>
 </div></section>
 
 <section class="closer"><div class="w">
-<h2>Entre lo que pasa y lo que haces, <span class="grad">hay un momento para elegir.</span></h2>
+<h2>No cambias lo que pasa. <span class="grad">Cambias desde dónde respondes.</span></h2>
 <a class="btn pri" href="#top" id="again">¿Qué ocupa tu atención ahora?</a>
 </div></section>
 
