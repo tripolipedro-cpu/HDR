@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="es-ES">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HDR · ¿Qué ocupa tu atención ahora?</title>
+<meta name="claude:search" content="Landing opener de HDR basada en el brief de UX para Anna Gracia: la entrada es la pregunta «¿Qué ocupa tu atención ahora?» con un recorrido de nivel 1 dentro de la propia página (observar, sentir, pensar, hacer, elegir y cerrar), los cuatro mapas, tres profundidades y principios de autonomía. Diseño oscuro, degradado azul y violeta.">
+<style>
+:root{color-scheme:dark;--card:#111114;--line:rgba(255,255,255,.1);--fg:#f5f5f7;--fg2:#d2d2d7;--muted:#a1a1a6;--soft:#86868b;--O:#e5e5ea;--P:#7CC7E8;--S:#C3A6FF;--H:#6ee0b0;--font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:#000;color:var(--fg);font:17px/1.55 var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:var(--P)}
+.w{width:min(1080px,100% - 36px);margin:0 auto}
+.grad{background:linear-gradient(100deg,#7CC7E8,#3cc8cb 35%,#9b98ff 80%,#B7A6FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.04em;line-height:1.06;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,50px);margin-bottom:14px}
+h3{font-size:20px;letter-spacing:-.02em}
+p{margin:0 0 10px;color:var(--fg2)}
+.ey{font-size:13px;font-weight:600;letter-spacing:.12em;color:#3cc8cb;margin:0 0 12px}
+.lead{font-size:clamp(18px,1.8vw,21px);max-width:60ch}
+nav.top{position:sticky;top:0;z-index:30;background:rgba(0,0,0,.72);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+nav.top .w{display:flex;align-items:center;gap:16px;height:56px}
+.logo{font-weight:600;letter-spacing:-.01em;display:flex;gap:8px;align-items:center;text-decoration:none;color:#fff}
+.logo i{font-style:normal;font-size:24px;background:linear-gradient(100deg,#7CC7E8,#9b98ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav.top .links{margin-left:auto;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav.top .links a{color:var(--fg2);text-decoration:none;font-size:14px;padding:8px 12px;border-radius:999px;white-space:nowrap}
+nav.top .links a:hover{background:#ffffff12}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border-radius:999px;font:600 16px var(--font);cursor:pointer;text-decoration:none;border:1px solid transparent}
+.btn.pri{background:var(--fg);color:#000;box-shadow:0 10px 40px -12px rgba(155,152,255,.7)}
+.btn.pri:disabled{opacity:.35;cursor:default;box-shadow:none}
+.btn.gh{background:#ffffff0b;border-color:#ffffff38;color:var(--fg)}
+.btn.tx{background:none;color:var(--muted);padding:0 14px;min-height:44px;font-weight:500}
+section{padding:96px 0;border-top:1px solid var(--line)}
+/* HERO + ENTRADA */
+.hero{position:relative;padding:72px 0 64px;border:0;text-align:center}
+.hero:before{content:"";position:absolute;inset:-40px 0 auto;height:620px;background:radial-gradient(ellipse 45% 55% at 50% 35%,#7cc7e830,transparent 70%),radial-gradient(ellipse 35% 45% at 62% 45%,#9b98ff2a,transparent 70%);filter:blur(10px);z-index:-1;pointer-events:none}
+.hero h1{font-size:clamp(42px,7.4vw,92px);letter-spacing:-.05em;line-height:1;margin:0 auto 18px;max-width:14ch}
+.hero .lead{margin:0 auto 30px}
+.box{max-width:720px;margin:0 auto;text-align:left;background:linear-gradient(180deg,#16161a,#0e0e11);border:1px solid #ffffff1f;border-radius:26px;padding:18px;box-shadow:0 40px 120px -40px #7cc7e840}
+.box textarea{width:100%;min-height:104px;resize:vertical;background:transparent;border:0;outline:0;color:#fff;font:400 19px/1.5 var(--font);padding:6px 6px 10px}
+.box textarea::placeholder{color:#6e6e73}
+.helps{display:flex;flex-wrap:wrap;gap:6px;padding:12px 4px 4px;border-top:1px solid var(--line)}
+.helps small{width:100%;font-size:13px;color:var(--soft);margin-bottom:4px}
+.chip{font:inherit;font-size:14px;color:var(--fg2);background:#ffffff09;border:1px solid var(--line);border-radius:999px;padding:7px 13px;min-height:38px;cursor:pointer;transition:.2s}
+.chip:hover{border-color:#ffffff40}
+.chip[aria-pressed=true]{background:color-mix(in srgb,var(--c,#fff) 18%,transparent);border-color:var(--c,#fff);color:#fff}
+.boxfoot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 4px 2px}
+.trust{font-size:13.5px;color:var(--soft)}
+/* RECORRIDO */
+.flow{max-width:760px;margin:26px auto 0;text-align:left}
+.flow[hidden]{display:none}
+.prog{display:flex;gap:4px;margin-bottom:16px}
+.prog i{flex:1;height:3px;border-radius:3px;background:#ffffff18;transition:.4s}
+.prog i.on{background:var(--c,#7CC7E8)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:28px;border-top:3px solid var(--c,#7CC7E8);animation:in .5s ease both}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.card .tag{font-size:13px;font-weight:600;letter-spacing:.1em;color:var(--c)}
+.card h3{font-size:clamp(24px,2.6vw,32px);letter-spacing:-.035em;margin:8px 0 6px}
+.card .q{color:var(--muted);margin-bottom:16px}
+.echo{font-size:15px;color:var(--fg2);background:#ffffff08;border-radius:12px;padding:10px 14px;margin-bottom:16px;border-left:2px solid var(--c)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field label{display:block;font-size:14px;font-weight:600;color:#fff;margin-bottom:6px}
+.field textarea{width:100%;min-height:76px;background:#0008;border:1px solid var(--line);border-radius:14px;color:#fff;font:16px/1.45 var(--font);padding:10px 12px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:22px;flex-wrap:wrap}
+.opts{display:grid;gap:8px}
+.opt{font:inherit;text-align:left;cursor:pointer;background:#ffffff07;border:1px solid var(--line);border-radius:16px;padding:14px 16px;color:var(--fg2)}
+.opt b{display:block;color:#fff;font-size:16px}
+.opt[aria-pressed=true]{border-color:var(--H);background:#6ee0b014}
+.sum{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 16px}
+.sum div{border-radius:14px;padding:12px 14px;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 12%,transparent),#0d0f15);border:1px solid color-mix(in srgb,var(--c) 35%,transparent);font-size:14.5px;color:var(--fg2)}
+.sum b{display:block;color:var(--c);font-size:12.5px;letter-spacing:.1em;margin-bottom:3px}
+.silence{text-align:center;padding:30px 10px}
+.silence p{font-size:clamp(22px,2.6vw,30px);color:#fff;font-weight:600;letter-spacing:-.03em;line-height:1.2;margin:0 auto 10px;max-width:22ch}
+.val{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;margin-top:10px}
+.per{position:relative;aspect-ratio:1;max-width:440px;width:100%;margin:auto}
+.per .r{position:absolute;border-radius:50%;inset:var(--i);border:1px solid var(--b);display:grid;place-items:start center;padding-top:var(--p);font-size:13px;color:var(--muted);text-align:center}
+.per .r1{--i:34%;--b:#ffffff40;--p:0;place-items:center;background:#ffffff08;color:#fff;font-weight:600}
+.per .r2{--i:14%;--b:#7cc7e870;--p:5%;background:radial-gradient(circle,transparent 55%,#7cc7e812)}
+.per .r3{--i:0%;--b:#9b98ff60;--p:3%;background:radial-gradient(circle,transparent 60%,#9b98ff14);animation:br 6s ease-in-out infinite}
+@keyframes br{50%{transform:scale(1.02)}}
+.per .num{position:absolute;bottom:2%;left:0;right:0;text-align:center;font-size:13px;color:var(--soft)}
+.gain{display:grid;gap:10px;margin-top:22px}
+.gain div{display:grid;grid-template-columns:34px 1fr;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.gain i{font-style:normal;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#7cc7e81a;color:var(--P);font-weight:600;font-size:14px}
+.gain b{display:block;color:#fff;font-size:16.5px;letter-spacing:-.01em}
+.gain p{font-size:15px;margin:2px 0 0}
+.art{display:grid;grid-template-columns:1fr 1fr;gap:0;background:var(--card);border:1px solid var(--line);border-radius:26px;overflow:hidden;text-decoration:none;color:var(--fg);margin-top:28px;transition:.25s}
+.art:hover{border-color:#ffffff38}
+.art .vis{min-height:280px;background:radial-gradient(ellipse at 30% 40%,#7cc7e840,transparent 60%),radial-gradient(ellipse at 70% 60%,#9b98ff40,transparent 60%),radial-gradient(ellipse at 50% 50%,#6ee0b030,transparent 70%),#07080c;display:grid;place-items:center;font-size:13px;letter-spacing:.14em;color:var(--fg2)}
+.art .vis span{border:1px solid #ffffff30;border-radius:999px;padding:8px 14px;background:#0008}
+.art .tx{padding:32px}
+.art .tx b{display:block;font-size:clamp(24px,2.6vw,32px);letter-spacing:-.035em;line-height:1.1;margin:8px 0 10px}
+@media(max-width:860px){.val,.art{grid-template-columns:1fr}}
+/* ARQUITECTURA */
+.arch{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:30px;counter-reset:a}
+.arch div{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;position:relative}
+.arch div:before{counter-increment:a;content:"0" counter(a);font-size:13px;color:var(--soft);font-weight:600}
+.arch b{display:block;font-size:22px;letter-spacing:-.03em;margin:8px 0 2px}
+.arch span{font-size:13px;font-weight:600;letter-spacing:.1em;color:#3cc8cb}
+.arch p{font-size:15px;margin-top:8px}
+/* MAPAS */
+.orb{position:relative;width:min(440px,90vw);aspect-ratio:1;margin:40px auto 10px}
+.orb .q{position:absolute;width:50%;height:50%;display:grid;place-items:center;text-align:center;padding:20px;border:1px solid color-mix(in srgb,var(--c) 40%,transparent);background:radial-gradient(circle at var(--g),color-mix(in srgb,var(--c) 28%,transparent),transparent 75%);transition:.4s;cursor:pointer;font:inherit;color:var(--fg2)}
+.orb .q b{display:block;color:var(--c);font-size:20px;letter-spacing:-.02em}
+.orb .q small{font-size:13.5px}
+.orb .q:hover{background:radial-gradient(circle at var(--g),color-mix(in srgb,var(--c) 50%,transparent),transparent 80%)}
+.q1{left:0;top:0;border-radius:100% 0 0 0;--g:85% 85%}.q2{right:0;top:0;border-radius:0 100% 0 0;--g:15% 85%}.q3{left:0;bottom:0;border-radius:0 0 0 100%;--g:85% 15%}.q4{right:0;bottom:0;border-radius:0 0 100% 0;--g:15% 15%}
+.orb .core{position:absolute;inset:36%;border-radius:50%;background:#000;border:1px solid #ffffff30;display:grid;place-items:center;text-align:center;font-size:13px;color:var(--muted);box-shadow:0 0 40px #7cc7e830;pointer-events:none}
+.mapd{max-width:560px;margin:10px auto 0;text-align:center;min-height:60px}
+/* NIVELES */
+.lv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:30px}
+.lv a{display:flex;flex-direction:column;text-decoration:none;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;transition:.25s}
+.lv a:hover{border-color:#ffffff38;transform:translateY(-2px)}
+.lv small{font-size:13px;font-weight:600;letter-spacing:.1em;color:var(--muted)}
+.lv b{font-size:24px;letter-spacing:-.03em;margin:10px 0 6px}
+.lv p{font-size:15px;flex:1}
+.lv span{font-size:14.5px;color:var(--P);margin-top:10px}
+/* PRINCIPIOS */
+.pr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:22px;overflow:hidden;margin-top:30px}
+.pr div{background:#08080a;padding:24px}
+.pr b{display:block;font-size:18px;letter-spacing:-.02em;margin-bottom:6px}
+.pr p{font-size:15px;margin:0}
+.closer{text-align:center}
+.closer h2{font-size:clamp(34px,5vw,64px);max-width:16ch;margin:0 auto 22px}
+footer{border-top:1px solid var(--line);padding:30px 0 50px;font-size:13px;color:var(--soft)}
+footer .fl{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:12px}
+footer a{color:var(--fg2);text-decoration:none}
+@media(max-width:860px){.arch{grid-template-columns:1fr 1fr}.lv,.pr{grid-template-columns:1fr}}
+@media(max-width:600px){section{padding:72px 0}.two,.sum{grid-template-columns:1fr}.card{padding:22px 18px}nav.top .links a:not(.cta){display:none}.box textarea{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+
+/* ===== MEJORAS 6 ===== */
+.why{text-align:center}
+.why h2{font-size:clamp(34px,5.2vw,66px);max-width:18ch;margin:0 auto 22px}
+.why .lead{margin:0 auto}
+.why .two-col{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#ffffff14;border-radius:24px;overflow:hidden;max-width:820px;margin:40px auto 0;text-align:left}
+.why .two-col div{background:#060608;padding:26px 28px}
+.why .two-col b{display:block;font-size:44px;letter-spacing:-.05em;line-height:1;margin-bottom:8px}
+.why .two-col div:first-child b{color:#f5f5f7}.why .two-col div:last-child b{background:linear-gradient(100deg,#7CC7E8,#9b98ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.auto5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:34px}
+.auto5 div{position:relative;background:linear-gradient(180deg,#141418,#0b0b0e);border:1px solid #ffffff14;border-radius:22px;padding:22px 18px 20px}
+.auto5 small{font-size:12px;letter-spacing:.14em;color:var(--soft);font-weight:600}
+.auto5 b{display:block;font-size:22px;letter-spacing:-.03em;margin:10px 0 6px;color:#fff}
+.auto5 p{font-size:14.5px;margin:0}
+.auto5 i{position:absolute;top:18px;right:18px;width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 16px var(--c)}
+.auto5 div:last-child{border-color:#7cc7e855;background:linear-gradient(180deg,#7cc7e814,#0b0b0e)}
+.hyp{font-size:14px;color:var(--soft);margin-top:16px;max-width:70ch}
+.sph{position:relative;width:min(500px,88vw);aspect-ratio:1;margin:40px auto 10px}
+.sph .orb{margin:0;width:100%;transition:transform .7s cubic-bezier(.2,.7,.2,1),opacity .5s}
+.sph.z .orb{transform:scale(.55);opacity:.12;pointer-events:none}
+.zoom{position:absolute;inset:0;border-radius:50%;opacity:0;transform:scale(.6);transition:transform .7s cubic-bezier(.2,.7,.2,1),opacity .5s;pointer-events:none;background:radial-gradient(circle,color-mix(in srgb,var(--c) 22%,transparent),transparent 68%);border:1px solid color-mix(in srgb,var(--c) 45%,transparent)}
+.sph.z .zoom{opacity:1;transform:none;pointer-events:auto}
+.zoom svg{position:absolute;inset:0;width:100%;height:100%}
+.zoom svg line{stroke:var(--c);stroke-opacity:.45;stroke-dasharray:3 4}
+.zc{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:36%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;text-align:center;background:radial-gradient(circle at 35% 30%,#2a2a33,#050507 70%);box-shadow:0 0 50px color-mix(in srgb,var(--c) 45%,transparent),inset 0 0 0 1px color-mix(in srgb,var(--c) 60%,transparent)}
+.zc b{display:block;color:var(--c);font-size:22px;letter-spacing:-.02em}.zc small{font-size:12.5px;color:var(--muted)}
+.sub{position:absolute;transform:translate(-50%,-50%);font-size:13.5px;color:#fff;background:#000c;border:1px solid color-mix(in srgb,var(--c) 55%,transparent);border-radius:999px;padding:7px 12px;white-space:nowrap;box-shadow:0 0 18px color-mix(in srgb,var(--c) 30%,transparent)}
+.zback{position:absolute;left:50%;bottom:-6px;transform:translate(-50%,100%);font:inherit;font-size:14px;color:var(--fg2);background:none;border:1px solid #ffffff30;border-radius:999px;padding:8px 16px;cursor:pointer}
+.mapd{margin-top:46px}
+.dl{display:inline-flex}
+@media(max-width:900px){.auto5{grid-template-columns:1fr 1fr}.auto5 div:last-child{grid-column:1/-1}}
+@media(max-width:600px){.why .two-col{grid-template-columns:1fr}.sub{font-size:12px;padding:5px 9px}}
+/* ===== ELEVACIÓN ===== */
+.arch div:before{display:block;margin-bottom:6px}
+body{background:#000}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+p{color:#a1a1a6}
+.lead{color:#a1a1a6;font-size:clamp(18px,1.9vw,22px);line-height:1.5;letter-spacing:-.01em}
+.lead b{color:#f5f5f7;font-weight:600}
+.ey{font-size:12.5px;letter-spacing:.16em;color:#7CC7E8;opacity:.9}
+h2{font-size:clamp(36px,5.4vw,68px);letter-spacing:-.05em;line-height:1.02;margin-bottom:20px}
+section{padding:140px 0;border-top:0;position:relative}
+section+section:before{content:"";position:absolute;top:0;left:50%;width:min(1080px,90%);height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,#ffffff1f,transparent)}
+nav.top{background:rgba(0,0,0,.6);border-bottom:1px solid #ffffff12}
+nav.top .links a.cta{background:#f5f5f7;color:#000;font-weight:600;margin-left:6px}
+/* hero */
+.hero{padding:120px 0 90px}
+.hero:before{display:none}
+.aur{position:absolute;inset:-80px -20vw auto;height:900px;z-index:-1;pointer-events:none;overflow:hidden;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+.aur i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;animation:drift 18s ease-in-out infinite alternate}
+.aur i:nth-child(1){width:46vw;height:46vw;left:22%;top:-8%;background:#2a7f9e}
+.aur i:nth-child(2){width:40vw;height:40vw;left:44%;top:6%;background:#5b4fd0;animation-duration:22s;animation-delay:-6s}
+.aur i:nth-child(3){width:30vw;height:30vw;left:34%;top:24%;background:#1d8f8a;opacity:.4;animation-duration:26s}
+@keyframes drift{to{transform:translate(6vw,4vh) scale(1.12)}}
+.hero h1{font-size:clamp(48px,8.6vw,112px);letter-spacing:-.06em;line-height:.96;max-width:13ch;margin-bottom:26px}
+.hero .lead{max-width:34ch;margin-bottom:44px}
+.box{position:relative;background:rgba(18,18,22,.72);backdrop-filter:blur(30px) saturate(160%);border:0;border-radius:30px;padding:22px 22px 18px;box-shadow:0 50px 140px -40px #7cc7e855,inset 0 1px 0 #ffffff14}
+.box:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:conic-gradient(from var(--a,0deg),#7CC7E8,#9b98ff,#3cc8cb22,#ffffff10,#7CC7E8);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;animation:spin 8s linear infinite}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes spin{to{--a:360deg}}
+.box textarea{font-size:21px;letter-spacing:-.01em;min-height:120px}
+.box:focus-within{box-shadow:0 60px 160px -40px #9b98ff70,inset 0 1px 0 #ffffff1a}
+.helps{border-top:1px solid #ffffff12}
+.chip{background:#ffffff08;border-color:#ffffff14;color:#d2d2d7}
+.btn.pri{min-height:54px;padding:0 30px;font-size:16.5px}
+.btn.pri:not(:disabled):hover{transform:translateY(-1px);box-shadow:0 16px 50px -12px rgba(155,152,255,.9)}
+.btn{transition:transform .2s,box-shadow .2s,background .2s}
+.card{background:rgba(17,17,20,.85);backdrop-filter:blur(20px);border-radius:30px;padding:34px;box-shadow:0 40px 120px -50px color-mix(in srgb,var(--c) 60%,transparent)}
+.scroll-hint{margin-top:60px;font-size:13px;color:#6e6e73;letter-spacing:.08em}
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+/* valor */
+.per{max-width:480px}
+.per .r3:after{content:"";position:absolute;inset:-1px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 70%,#9b98ff 85%,transparent 100%);-webkit-mask:radial-gradient(circle,transparent 69.6%,#000 70%);mask:radial-gradient(circle,transparent 69.6%,#000 70%);animation:rot 9s linear infinite}
+.per .r2:after{content:"";position:absolute;inset:-1px;border-radius:50%;background:conic-gradient(from 180deg,transparent 0 75%,#7CC7E8 90%,transparent 100%);-webkit-mask:radial-gradient(circle,transparent 69.4%,#000 70%);mask:radial-gradient(circle,transparent 69.4%,#000 70%);animation:rot 6s linear infinite reverse}
+@keyframes rot{to{transform:rotate(360deg)}}
+.per .r1{background:radial-gradient(circle,#ffffff14,#ffffff05);box-shadow:0 0 60px #7cc7e830}
+.gain div{background:transparent;border:0;border-top:1px solid #ffffff14;border-radius:0;padding:18px 0}
+.gain i{background:linear-gradient(135deg,#7cc7e830,#9b98ff30);color:#fff}
+/* obra */
+.art{border-radius:30px;background:#0b0b0e}
+.art .vis{min-height:360px;background:#000 url(serie/s0.jpg) center/cover;position:relative}
+.art .vis:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 60%,#0b0b0e)}
+.art .vis span{position:absolute;left:18px;bottom:18px;z-index:1;backdrop-filter:blur(10px)}
+.art:hover .vis{filter:brightness(1.08)}
+/* arquitectura */
+.arch{position:relative;gap:0;background:transparent}
+.arch div{background:transparent;border:0;border-left:1px solid #ffffff14;border-radius:0;padding:28px 26px 10px}
+.arch div:first-child{border-left:0}
+.arch b{font-size:30px;letter-spacing:-.04em;margin:14px 0 4px}
+.arch div:after{content:"";position:absolute;top:0;left:26px;width:9px;height:9px;border-radius:50%;background:#7CC7E8;box-shadow:0 0 20px #7CC7E8}
+.arch div{position:relative}
+.arch:before{content:"";position:absolute;top:4px;left:26px;right:26px;height:1px;background:linear-gradient(90deg,#7CC7E8,#3cc8cb,#9b98ff,#B7A6FF);opacity:.6}
+.arch div:nth-child(2):after{background:#3cc8cb;box-shadow:0 0 20px #3cc8cb}.arch div:nth-child(3):after{background:#9b98ff;box-shadow:0 0 20px #9b98ff}.arch div:nth-child(4):after{background:#B7A6FF;box-shadow:0 0 20px #B7A6FF}
+/* esfera */
+.orb{width:min(500px,88vw);border-radius:50%;overflow:hidden;box-shadow:0 0 120px -20px #7cc7e840,inset 0 0 0 1px #ffffff18}
+.orb .q{border:0;border-color:transparent}
+.orb .q1{border-right:1px solid #ffffff14;border-bottom:1px solid #ffffff14}.orb .q4{border-left:1px solid #ffffff14;border-top:1px solid #ffffff14}
+.orb .core{background:radial-gradient(circle at 35% 30%,#2a2a33,#050507 70%);box-shadow:0 0 60px #7cc7e840,inset 0 0 0 1px #ffffff26;color:#d2d2d7}
+/* niveles */
+.lv a{position:relative;overflow:hidden;border-radius:26px;padding:30px;background:linear-gradient(180deg,#141418,#0b0b0e);min-height:300px}
+.lv a:before{content:attr(data-n);position:absolute;right:18px;top:-6px;font-size:120px;font-weight:700;letter-spacing:-.06em;line-height:1;color:transparent;-webkit-text-stroke:1px #ffffff18}
+.lv b{font-size:30px}
+/* principios */
+.pr{border-radius:26px}
+.pr div{background:#060608;padding:30px}
+/* cierre */
+.closer{padding:180px 0;overflow:hidden}
+.closer:after{content:"";position:absolute;left:50%;top:50%;width:900px;height:500px;transform:translate(-50%,-50%);background:radial-gradient(ellipse,#5b4fd040,transparent 65%),radial-gradient(ellipse at 40% 60%,#2a7f9e40,transparent 60%);filter:blur(40px);z-index:-1}
+.closer h2{font-size:clamp(40px,6.4vw,84px);max-width:15ch}
+@media(max-width:860px){.arch div{border-left:0;border-top:1px solid #ffffff14}.arch:before,.arch div:after{display:none}}
+@media(max-width:600px){section{padding:96px 0}.hero{padding:80px 0 60px}.lv a{min-height:0}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.aur i,.box:before,.per .r2:after,.per .r3:after{animation:none}}
+#orbH{position:absolute;left:50%;top:40px;transform:translateX(-50%);width:min(980px,120vw);height:min(980px,120vw);z-index:0;pointer-events:none;opacity:.38;-webkit-mask:radial-gradient(circle,#000 45%,transparent 72%);mask:radial-gradient(circle,#000 45%,transparent 72%)}
+.hero>*:not(.aur):not(#orbH){position:relative;z-index:1}
+.hero .lead{text-shadow:0 2px 18px #000,0 0 2px #000}
+.safe{margin:12px 0 0;padding:12px 14px;border-left:3px solid #FF8A3D;background:#ff8a3d14;border-radius:0 14px 14px 0;font-size:14px;color:#fff;line-height:1.45}
+#helps .chip{display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 11px;font-weight:600;color:#f2f2f7;background:linear-gradient(165deg,color-mix(in srgb,var(--c) 16%,transparent),color-mix(in srgb,var(--c) 5%,rgba(255,255,255,.02)));border:1px solid color-mix(in srgb,var(--c) 38%,transparent)}
+#helps .chip:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c)}
+#helps .chip:hover{border-color:var(--c);transform:translateY(-1px)}
+#helps .chip[aria-pressed=true]{color:#000;background:linear-gradient(135deg,#fff,color-mix(in srgb,var(--c) 55%,#fff));border-color:transparent;box-shadow:0 10px 28px -10px var(--c),0 0 0 3px color-mix(in srgb,var(--c) 25%,transparent)}
+#helps .chip[aria-pressed=true]:before{background:#000;box-shadow:none}
+.ey{font-size:15px!important;font-weight:600!important;letter-spacing:.01em!important;text-transform:none!important;opacity:1!important;background:linear-gradient(100deg,#7CC7E8,#9b98ff);-webkit-background-clip:text;background-clip:text;color:transparent!important;display:inline-block}
+h2{font-weight:600;letter-spacing:-.04em;text-wrap:balance}
+h2:not(:has(.grad)){background:linear-gradient(180deg,#fff 30%,#b9b9c0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-family:var(--font);font-weight:400;letter-spacing:-.01em;line-height:1.5;color:#a1a1a6;text-wrap:pretty}
+.lead b{font-weight:600}
+.per2{margin:0;display:grid;gap:18px;justify-items:center}
+.per2 svg{width:100%;max-width:440px;height:auto;overflow:visible}
+.per2 figcaption{display:grid;gap:8px;width:100%;max-width:420px}
+.per2 figcaption div{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:16px;background:linear-gradient(165deg,color-mix(in srgb,var(--c) 12%,transparent),rgba(14,14,18,.7));border:1px solid color-mix(in srgb,var(--c) 28%,#ffffff10)}
+.per2 figcaption i{width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 12px var(--c);flex:none}
+.per2 figcaption span{font-size:13.5px;color:#a1a1a6;line-height:1.3}.per2 figcaption b{display:block;color:#fff;font-size:15px;font-weight:600}
+.per2 .ring{transform-origin:220px 220px;animation:rot 60s linear infinite}.per2 .ring.r2{animation-duration:40s;animation-direction:reverse}
+@media(prefers-reduced-motion:reduce){.per2 .ring{animation:none}}
+</style>
+</head>
+<body>
+<nav class="top"><div class="w"><a class="logo" href="#top"><i>∞</i>HDR</a><div class="links"><a href="#por-que">Por qué</a><a href="#valor">Qué ganas</a><a href="#como">Cómo funciona</a><a href="#automatismo">Automatismo</a><a href="#obra">La obra</a><a href="#mapas">Los cuatro mapas</a><a href="#profundidad">Profundidad</a><a href="#principios">Principios</a><a class="cta" href="matriz.html">La Matriz →</a></div></div></nav>
+
+<header class="hero w" id="top"><div class="aur" aria-hidden="true"><i></i><i></i><i></i></div><canvas id="orbH" aria-hidden="true"></canvas>
+<p class="ey">HDR · Human Digital Redesign</p>
+<h1>¿Qué ocupa tu <span class="grad">atención</span> ahora?</h1>
+<p class="lead">Escríbelo con tus palabras. HDR te ayuda a ver <b>cómo lo estás viviendo</b> y a elegir cómo responder, sin que tu automático tome el control.</p>
+
+<div class="box" id="entry">
+<label for="t" class="sr" style="position:absolute;left:-9999px">Lo que ocupa tu atención</label>
+<textarea id="t" maxlength="600" placeholder="Algo que ha pasado, que piensas, que sientes, que recuerdas o que imaginas…"></textarea>
+<div class="helps" id="helps"><small>Si te ayuda, marca qué es. Puedes elegir varias o ninguna.</small></div>
+<div class="safe" id="safeH" hidden>Lo que has escrito habla de algo que puede ponerte en riesgo a ti o a otra persona. No se guarda nada. Si estás en peligro, llama al <b>112</b>. Si necesitas hablar, al <b>024</b>. Si sufres violencia de pareja, al <b>016</b> (España). HDR no sustituye la ayuda de una persona.</div><div class="boxfoot"><span class="trust">Sin cuenta · No se guarda nada · Unos 3 minutos</span><button class="btn pri" id="go" disabled>Empezar a mirarlo</button></div>
+</div>
+
+<p style="margin:22px 0 0;text-align:center"><a class="btn gh" href="matriz.html" style="min-height:48px">∞ Entrar en la Matriz HDR →</a></p>
+<div class="flow" id="flow" hidden aria-live="polite"><div class="prog" id="prog"></div><div id="stepBox"></div></div>
+</header>
+
+<section class="why" id="por-que"><div class="w">
+<p class="ey">Por qué HDR</p>
+<h2>Nunca habíamos podido hacer tanto. <span class="grad">Ni ver tan poco de cómo lo vivimos.</span></h2>
+<p class="lead">La tecnología amplía lo que podemos hacer en el mundo exterior. No amplía lo que entendemos de cómo vivimos por dentro. HDR trabaja en esa brecha: hace visibles tus automatismos y abre un espacio para elegir.</p>
+<div class="two-col"><div><b>Hacia fuera</b><p>Más información, más conexiones, más estímulos que capturan tu atención.</p></div><div><b>Hacia dentro</b><p>Un lugar para ver cómo conviertes todo eso en lo que sientes, piensas y haces.</p></div></div>
+</div></section>
+
+<section id="valor"><div class="w">
+<p class="ey">Qué ganas con HDR</p>
+<h2>Decide con un <span class="grad">perímetro de atención más amplio.</span></h2>
+<div class="val">
+<div>
+<p class="lead">Lo que vives en un momento parece una sola cosa. En realidad está hecho de muchas piezas: lo que pasa, lo que recuerdas, lo que esperas, lo que notas en el cuerpo, lo que te cuentas y lo que tiendes a hacer.</p>
+<p class="lead">Cada vez que usas HDR, observas de qué está hecho lo que estás viviendo. Para eso cuentas con <b style="color:#fff">casi 600 piezas</b>: 4 mapas, 12 submapas y 578 fichas. No es para analizarte, sino para ver más antes de decidir.</p>
+<div class="gain">
+<div><i>1</i><span><b>Ves más antes de actuar</b><p>Tu automático decide con lo primero que aparece. HDR te muestra el resto de piezas que también están en juego.</p></span></div>
+<div><i>2</i><span><b>Separas lo que pasa de lo que te cuentas</b><p>Una interpretación deja de parecer un hecho, y aparecen otras lecturas posibles.</p></span></div>
+<div><i>3</i><span><b>Eliges tu respuesta</b><p>Con un perímetro de atención más amplio, la decisión deja de ser una reacción y pasa a ser una elección.</p></span></div>
+<div><i>4</i><span><b>Cada vez lo ves antes</b><p>Al repetirlo, reconoces tus patrones y los ves venir sin necesidad de la app.</p></span></div>
+</div>
+</div>
+<figure class="per2" aria-label="El perímetro de atención: en automático ves unas pocas piezas; si te paras, algunas más; con HDR, las 578 fichas de los cuatro mapas">
+<svg viewBox="0 0 440 440" id="perSvg"></svg>
+<figcaption><div style="--c:#ffffff"><i></i><span><b>En automático</b>Lo primero que aparece</span></div><div style="--c:#7CC7E8"><i></i><span><b>Si te paras</b>Un poco más</span></div><div style="--c:#B7A6FF"><i></i><span><b>Con HDR</b>4 mapas · 12 submapas · 578 fichas</span></div></figcaption>
+</figure></div>
+</div>
+</div></section>
+
+<section id="obra"><div class="w">
+<p class="ey">Verlo en una imagen</p>
+<h2>La realidad <span class="grad">en construcción.</span></h2>
+<p class="lead">Un recorrido interactivo: la misma escena vista como aparente, multidimensional y en construcción.</p>
+<a class="art" href="realidad.html"><div class="vis"><span>APARENTE · MULTIDIMENSIONAL · EN CONSTRUCCIÓN</span></div><div class="tx"><small style="color:var(--muted);font-size:13px;letter-spacing:.1em">RECORRIDO INTERACTIVO · 6 PASOS</small><b>Una misma escena. Múltiples dimensiones.</b><p>Lo visible, las dimensiones, los cuatro mapas, la construcción, el momento de elegir y la huella que deja.</p><p style="font-size:13.5px;color:var(--soft)">Serie visual «Antes del significado», creada para HDR. Incluye un laboratorio para ver la imagen como información.</p><span class="btn gh" style="margin-top:8px">Abrir el recorrido →</span></div></a>
+</div></section>
+
+<section id="como"><div class="w">
+<p class="ey">Cómo funciona</p>
+<h2>De lo que llega <span class="grad">a lo que eliges.</span></h2>
+<p class="lead">No hace falta que haya pasado algo. Basta con que algo ocupe tu atención: un hecho, un recuerdo, una idea, una sensación o algo que imaginas.</p>
+<div class="arch">
+<div><span>ENTRADA</span><b>Información</b><p>Todo lo que llega: del presente, de la memoria, del cuerpo o de lo que imaginas.</p></div>
+<div><span>ACCESO</span><b>Atención</b><p>La puerta: lo que ahora te parece importante.</p></div>
+<div><span>EXPLORACIÓN</span><b>Interpretación</b><p>El sentido que le das. Se mira sin confundirlo con un hecho.</p></div>
+<div><span>PROPÓSITO</span><b>Elección</b><p>Ver otras respuestas posibles y decidir cuál quieres.</p></div>
+</div>
+<p style="font-size:14px;color:var(--soft);margin-top:14px">Es una forma de ordenar lo que vives, no una descripción de cómo funciona el cerebro.</p>
+</div></section>
+
+<section id="automatismo"><div class="w">
+<p class="ey">El automatismo</p>
+<h2>Un automatismo, <span class="grad">en cinco preguntas.</span></h2>
+<p class="lead">Un automatismo es una respuesta que se da sola, antes de que la elijas. Para verlo venir, HDR lo mira desde cinco ángulos.</p>
+<div class="auto5">
+<div style="--c:#e5e5ea"><i></i><small>ESPACIO</small><b>¿Dónde?</b><p>En qué lugar o situación se activa.</p></div>
+<div style="--c:#7CC7E8"><i></i><small>TIEMPO</small><b>¿Cuándo?</b><p>En qué momento aparece y con qué frecuencia.</p></div>
+<div style="--c:#C3A6FF"><i></i><small>ESTÍMULO</small><b>¿Qué lo dispara?</b><p>Lo que lo pone en marcha: una palabra, un gesto, una notificación, un recuerdo.</p></div>
+<div style="--c:#9b98ff"><i></i><small>ATENCIÓN</small><b>¿Qué te atrapa?</b><p>Hacia dónde se va tu atención cuando ocurre.</p></div>
+<div style="--c:#6ee0b0"><i></i><small>ELECCIÓN</small><b>¿Dónde puedes elegir?</b><p>El punto en el que aparece otra respuesta posible.</p></div>
+</div>
+<p class="hyp">Muchas veces el problema no está en la herramienta ni en la situación, sino en un patrón que todavía no consigues ver ni interrumpir. Es una hipótesis de trabajo de HDR, no un diagnóstico.</p>
+</div></section>
+
+<section id="mapas"><div class="w" style="text-align:center">
+<p class="ey">Los cuatro mapas</p>
+<h2>Un mismo momento, <span class="grad">cuatro miradas.</span></h2>
+<p class="lead" style="margin:0 auto">Lo que vives llega mezclado. HDR lo separa para que puedas verlo.</p>
+<div class="sph" id="sph"><div class="orb" id="orb">
+<button class="q q1" style="--c:var(--O)" data-m="0"><span><b>Observo</b><small>Desde dónde miro</small></span></button>
+<button class="q q2" style="--c:var(--S)" data-m="1"><span><b>Siento</b><small>Lo que vive el cuerpo</small></span></button>
+<button class="q q3" style="--c:var(--P)" data-m="2"><span><b>Pienso</b><small>El sentido que le doy</small></span></button>
+<button class="q q4" style="--c:var(--H)" data-m="3"><span><b>Hago</b><small>Cómo respondo</small></span></button>
+<div class="core">Tu<br>momento</div>
+</div><div class="zoom" id="zoom"></div></div>
+<p class="mapd" id="mapd">Toca un mapa para acercarte a sus submapas.</p>
+</div></section>
+
+<section id="profundidad"><div class="w">
+<p class="ey">Tres profundidades</p>
+<h2>Empieza sencillo. <span class="grad">Profundiza si quieres.</span></h2>
+<p class="lead">Debajo hay 4 mapas, 12 submapas y 578 fichas basadas en investigación. Solo ves lo que te sirve en cada momento.</p>
+<div class="lv">
+<a href="#top" data-n="1"><small>NIVEL 1</small><b>Vivirlo</b><p>Escribe lo que ocupa tu atención, míralo desde los cuatro mapas y elige cómo responder. Sin aprender nada antes.</p><span>Empezar aquí ↑</span></a>
+<a href="matriz.html" data-n="2"><small>NIVEL 2</small><b>Comprenderlo</b><p>La Matriz: tu avatar en el centro y las 578 fichas de los cuatro mapas alrededor. Ves qué entra en juego en cada paso y cómo se conecta.</p><span>Abrir la Matriz →</span></a>
+<a href="https://hdr-rvyg.netlify.app/plataforma/#mimapa" data-n="3"><small>NIVEL 3</small><b>Ver tus patrones</b><p>Mi registro: lo que se repite, lo que cambia y tus excepciones a lo largo del tiempo.</p><span>Ver Mi registro ↗</span></a>
+</div>
+<p style="font-size:14px;color:var(--soft);margin-top:14px">¿Investigas o inviertes? <a href="https://hdr-rvyg.netlify.app/ontologia/">La ontología que sostiene HDR ↗</a></p>
+</div></section>
+
+<section id="principios"><div class="w">
+<p class="ey">Principios</p>
+<h2>Diseñado para <span class="grad">tu autonomía.</span></h2>
+<div class="pr">
+<div><b>Pregunta, no dictamina</b><p>HDR propone preguntas. La lectura y la decisión son tuyas.</p></div>
+<div><b>Sin etiquetas fijas</b><p>No hay perfiles, puntuaciones ni diagnósticos que te definan.</p></div>
+<div><b>«No lo sé» siempre vale</b><p>Puedes saltar cualquier pregunta o elegir varias respuestas.</p></div>
+<div><b>Tú decides qué se guarda</b><p>Nada se conserva sin tu permiso. Puedes editarlo o borrarlo.</p></div>
+<div><b>Sin enganche</b><p>No buscamos que pases más tiempo aquí. El éxito es que sueltes el móvil.</p></div>
+<div><b>Para usarlo fuera</b><p>Lo que ves aquí lo puedes aplicar sin la app. También puedes decidir no usarla.</p></div>
+</div>
+</div></section>
+
+<section class="closer"><div class="w">
+<h2>Entre lo que pasa y lo que haces, <span class="grad">hay un momento para elegir.</span></h2>
+<a class="btn pri" href="#top" id="again">¿Qué ocupa tu atención ahora?</a>
+</div></section>
+
+<footer><div class="w">
+<div class="fl"><a href="https://hdr-rvyg.netlify.app/plataforma/">Plataforma</a><a href="https://hdr-rvyg.netlify.app/ontologia/">La ontología</a><a href="/">Web de HDR</a><a href="matriz.html">La Matriz</a><a href="https://hdr-rvyg.netlify.app/datos/">Tus datos y privacidad</a><a href="/aviso-legal/">Aviso legal</a></div>
+<p style="font-size:13px;color:var(--soft)">© 2026 MT HDR Tech SL · Human Digital Redesign · Barcelona. Todos los derechos reservados. HDR es una herramienta de autoobservación: no ofrece diagnóstico ni sustituye a un profesional. Si estás en crisis, llama al 112, al 024 o, si sufres violencia de pareja, al 016 (España).</p>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const C={O:'#e5e5ea',P:'#7CC7E8',S:'#C3A6FF',H:'#6ee0b0',E:'#3cc8cb'};
+const HELPS=[['Un hecho','Algo que ha ocurrido','O'],['Un pensamiento','Algo que estás pensando','P'],['Una emoción','Algo que estás sintiendo','S'],['Una sensación','Algo que notas en el cuerpo','S'],['Un recuerdo','Algo del pasado','P'],['Una expectativa','Algo que imaginas del futuro','P'],['Una creencia','Algo que das por cierto','P'],['Una posibilidad','Algo que estás valorando','H']];
+const st={t:'',helps:[],sure:'',guess:'',focus:[],feel:[],mean:[],meanT:'',act:[],choice:''};
+$('#helps').insertAdjacentHTML('beforeend',HELPS.map((h,i)=>`<button type="button" class="chip" data-i="${i}" style="--c:${C[h[2]]}" title="${h[1]}" aria-pressed="false">${h[0]}</button>`).join(''));
+$('#helps').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')};
+const T=$('#t');T.oninput=()=>$('#go').disabled=!T.value.trim();
+const chipset=(arr,key,c)=>`<div class="chips" data-k="${key}">${arr.map(x=>`<button type="button" class="chip" style="--c:${c}" aria-pressed="${st[key].includes(x)}">${x}</button>`).join('')}</div>`;
+const STEPS=[
+{c:C.O,tag:'OBSERVAR',h:'¿Qué sabes con certeza?',q:'Separa lo que ha pasado de lo que estás suponiendo, y mira dónde está tu atención. Si no lo tienes claro, también vale.',b:()=>`<div class="two"><div class="field"><label for="f1">Lo que sé</label><textarea id="f1" data-k="sure" placeholder="Lo que vería una cámara">${esc(st.sure)}</textarea></div><div class="field"><label for="f2">Lo que supongo</label><textarea id="f2" data-k="guess" placeholder="Lo que doy por hecho sin comprobarlo">${esc(st.guess)}</textarea></div></div><p style="color:#fff;font-weight:600;font-size:14px;margin:16px 0 8px">¿Dónde está tu atención ahora?</p>`+chipset(['En lo que ha pasado','En lo que puede pasar','En mi cuerpo','En otra persona','En mí','No lo sé'],'focus',C.O)},
+{c:C.S,tag:'SENTIR',h:'¿Qué notas en el cuerpo o en tus emociones?',q:'Elige todo lo que encaje. No hace falta explicarlo.',b:()=>chipset(['Inquietud','Enfado','Tristeza','Miedo','Alivio','Ilusión','Cansancio','Presión en el pecho','Nudo en el estómago','Tensión en los hombros','Calma','No lo sé'],'feel',C.S)},
+{c:C.P,tag:'PENSAR',h:'¿Qué significado le estás dando?',q:'Son lecturas, no verdades. Mira si alguna se parece a la tuya.',b:()=>chipset(['Tiene que ver conmigo','Va a salir mal','Debería hacer algo ya','Alguien me está juzgando','No es justo','Es una oportunidad','No lo sé'],'mean',C.P)+`<div class="field" style="margin-top:12px"><label for="f3">O escríbelo con tus palabras</label><textarea id="f3" data-k="meanT" placeholder="Lo que me estoy contando es…">${esc(st.meanT)}</textarea></div>`},
+{c:C.H,tag:'HACER',h:'¿Qué te pide hacer?',q:'El primer impulso, el que sale solo.',b:()=>chipset(['Responder ya','Insistir','Callarme','Evitarlo','Darle vueltas','Pedir ayuda','Nada todavía','No lo sé'],'act',C.H)},
+{c:C.E,tag:'ELEGIR',h:'Antes de actuar, hay un momento.',q:'Ahora que lo ves separado, ¿qué quieres hacer?',b:()=>`<div class="opts" id="opts">${[['Hacer una pausa','Dejar pasar unos minutos antes de responder.'],['Comprobar un supuesto','Buscar un dato o preguntar antes de dar algo por hecho.'],['Decidir más tarde','No hace falta decidir ahora.'],['Seguir mi impulso, eligiéndolo','Hacer lo que pensaba, pero sabiendo por qué.']].map(o=>`<button type="button" class="opt" aria-pressed="${st.choice===o[0]}"><b>${o[0]}</b>${o[1]}</button>`).join('')}</div>`},
+{c:C.E,tag:'CERRAR',h:'Así se ve tu momento.',q:'Nada se ha guardado. Esto solo existe en esta pantalla.',b:()=>{const L=(a,b)=>[...a,b].filter(Boolean).join(' · ')||'Sin respuesta';return `<div class="sum"><div style="--c:${C.O}"><b>OBSERVO</b>${esc(L([],[st.sure&&'Sé: '+st.sure,st.guess&&'Supongo: '+st.guess,st.focus.length&&'Atención: '+st.focus.join(', ')].filter(Boolean).join(' / ')))}</div><div style="--c:${C.S}"><b>SIENTO</b>${esc(L(st.feel))}</div><div style="--c:${C.P}"><b>PIENSO</b>${esc(L(st.mean,st.meanT))}</div><div style="--c:${C.H}"><b>HAGO</b>${esc(L(st.act))}</div></div><p style="color:#fff"><b>Has elegido:</b> ${esc(st.choice||'todavía nada, y también vale.')}</p><div class="silence"><p>Ya lo has visto. Ahora puedes soltar el móvil.</p><span style="color:var(--soft);font-size:14.5px">Si quieres conservarlo, puedes registrarlo en la plataforma y ver tus patrones con el tiempo en Mi registro.</span></div><div class="row"><button class="btn tx" id="restart">Empezar otro</button><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn gh" id="dl">Descargar mi momento</button><button class="btn pri" id="tomx">Verlo en la Matriz →</button></span></div><p style="font-size:13px;color:var(--soft);margin-top:10px">Si lo descargas, se guarda solo en tu dispositivo como archivo de texto. HDR no lo recibe.</p>`},last:1}];
+let i=-1;
+function render(){const s=STEPS[i];$('#prog').innerHTML=STEPS.map((x,j)=>`<i class="${j<=i?'on':''}" style="--c:${x.c}"></i>`).join('');
+$('#stepBox').innerHTML=`<div class="card" style="--c:${s.c}"><span class="tag">${i+1} / ${STEPS.length} · ${s.tag}</span><h3>${s.h}</h3><p class="q">${s.q}</p>${i<4?`<div class="echo">«${esc(st.t)}»</div>`:''}${s.b()}${s.last?'':`<div class="row"><button class="btn tx" id="back">← Volver</button><span><button class="btn tx" id="skip">Saltar</button><button class="btn pri" id="nx">${i===4?'Ver mi momento':'Seguir'}</button></span></div>`}</div>`;
+bind()}
+function bind(){document.querySelectorAll('#stepBox .chips').forEach(g=>g.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;const k=g.dataset.k,v=b.textContent;const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);st[k]=on?[...st[k],v]:st[k].filter(x=>x!==v)});
+document.querySelectorAll('#stepBox textarea').forEach(t=>t.oninput=()=>st[t.dataset.k]=t.value);
+const o=$('#opts');if(o)o.onclick=e=>{const b=e.target.closest('.opt');if(!b)return;o.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',x===b));st.choice=b.querySelector('b').textContent};
+$('#nx')&&($('#nx').onclick=()=>{i++;render();$('#flow').scrollIntoView({block:'start'})});
+$('#skip')&&($('#skip').onclick=()=>{i++;render()});
+$('#back')&&($('#back').onclick=()=>{if(i===0){$('#flow').hidden=true;$('#entry').hidden=false;i=-1}else{i--;render()}});
+$('#restart')&&($('#restart').onclick=reset);$('#dl')&&($('#dl').onclick=download);$('#tomx')&&($('#tomx').onclick=()=>{try{sessionStorage.setItem('hdr-mx',JSON.stringify({text:st.t,helps:[...document.querySelectorAll('#helps .chip[aria-pressed=true]')].map(c=>+c.dataset.i)}))}catch(e){}location.href='matriz.html'})}
+let DL=null;try{window.claude&&claude.use&&claude.use('downloads').then(d=>DL=d).catch(()=>{})}catch(e){}
+function download(){const L=a=>(Array.isArray(a)?a.join(', '):a)||'—';const d=new Date().toLocaleString('es-ES');const t=`HDR · Mi momento (${d})\n\nLo que ocupaba mi atención:\n${st.t}\n\nOBSERVO\nLo que sé: ${L(st.sure)}\nLo que supongo: ${L(st.guess)}\nMi atención: ${L(st.focus)}\n\nSIENTO\n${L(st.feel)}\n\nPIENSO\n${L([...st.mean,st.meanT].filter(Boolean))}\n\nHAGO\n${L(st.act)}\n\nELIJO\n${st.choice||'Todavía nada.'}\n`;if(DL){DL.save({filename:'HDR mi momento.txt',data:t}).catch(()=>DL.save({filename:'HDR mi momento.txt',data:new Blob([t],{type:'text/plain'})}).catch(()=>{}));return}try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain;charset=utf-8'}));a.download='HDR mi momento.txt';document.body.appendChild(a);a.click();a.remove()}catch(e){alert('No se ha podido descargar en este navegador.')}}
+function reset(){Object.assign(st,{t:'',sure:'',guess:'',focus:[],feel:[],mean:[],meanT:'',act:[],choice:''});T.value='';$('#go').disabled=true;document.querySelectorAll('#helps .chip').forEach(c=>c.setAttribute('aria-pressed','false'));$('#flow').hidden=true;$('#entry').hidden=false;i=-1;scrollTo({top:0});T.focus()}
+$('#go').onclick=()=>{st.t=T.value.trim();if(!st.t)return;const nt=st.t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');if(/(suicid|matarme|quitarme la vida|no quiero vivir|no quiero seguir viviendo|acabar con todo|hacerme dano|autolesi|cortarme|me pega|me maltrata|abus[oa]|violaci|me viola|matarl[oa]|hacerle dano)/.test(nt)){$('#safeH').hidden=false;return}$('#safeH').hidden=true;$('#entry').hidden=true;$('#flow').hidden=false;i=0;render();$('#flow').scrollIntoView({block:'start'})};
+$('#again').onclick=e=>{e.preventDefault();reset()};
+const MD=[['Observo','Desde dónde presto atención: qué sé, qué supongo y qué se me escapa.'],['Siento','Lo que aparece en el cuerpo y en las emociones, sin tener que explicarlo.'],['Pienso','El significado que construyo: interpretaciones, creencias y expectativas.'],['Hago','Cómo respondo o podría responder: impulsos, hábitos y alternativas.']];
+const SUB=[['#e5e5ea',64,['Observador','Temporalidad','Valores y significado','Evidencia e incertidumbre']],['#C3A6FF',128,['Relaciones','Necesidades y regulación']],['#7CC7E8',158,['Percepción','Paradigmas','Lenguaje y símbolos']],['#6ee0b0',228,['Posibilidades','Sistemas','Aprendizaje y transformación']]];
+function zoomIn(i){const m=MD[i],s=SUB[i],n=s[2].length,z=$('#zoom');z.style.setProperty('--c',s[0]);
+const pts=s[2].map((x,k)=>{const a=-Math.PI/2+k*2*Math.PI/n+(n===2?Math.PI/2:0);return[50+36*Math.cos(a),50+36*Math.sin(a),x]});
+z.innerHTML=`<svg viewBox="0 0 100 100" aria-hidden="true">${pts.map(p=>`<line x1="50" y1="50" x2="${p[0]}" y2="${p[1]}"/>`).join('')}</svg><div class="zc"><span><b>${m[0]}</b><small>${s[1]} fichas · ${n} submapas</small></span></div>${pts.map(p=>`<span class="sub" style="left:${p[0]}%;top:${p[1]}%">${p[2]}</span>`).join('')}<button class="zback" id="zb">← Ver los cuatro mapas</button>`;
+$('#sph').classList.add('z');$('#mapd').innerHTML=`<b style="color:#fff">${m[0]}.</b> ${m[1]}`;$('#zb').onclick=()=>{$('#sph').classList.remove('z');$('#mapd').textContent='Toca un mapa para acercarte a sus submapas.'}}
+$('#orb').onclick=e=>{const b=e.target.closest('.q');if(b)zoomIn(+b.dataset.m)};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('section h2,section .ey,section .lead,.val>*,.arch>div,.orb,.lv>a,.pr,.art,.gain>div').forEach((el,k)=>{el.classList.add('rv');el.style.transitionDelay=(k%4)*80+'ms';io.observe(el)});
+}
+</script>
+<script>
+{const cv=document.getElementById('orbH');if(cv&&cv.getContext){const x=cv.getContext('2d'),N=578,P=[];const MC={obs:'#e5e5ea',exp:'#7CC7E8',emo:'#C3A6FF',elc:'#6ee0b0'},MK=['obs','exp','emo','elc'],cnt=[64,158,128,228];
+ // reparto de los cuatro mapas en sectores, como en la Matriz
+ let k=0;MK.forEach((m,j)=>{for(let n=0;n<cnt[j];n++){const i=k++,y=1-2*(i+.5)/N,r=Math.sqrt(1-y*y),a=i*2.399963;P.push({x:Math.cos(a)*r,y,z:Math.sin(a)*r,m})}});
+ P.forEach(p=>{const lon=Math.atan2(p.z,p.x);const q=((lon+Math.PI)/(2*Math.PI)*4)|0;p.m=MK[Math.min(3,q)]});
+ const hot={};let typing=0,rot=0,mx=0,my=0,dpr=Math.min(2,devicePixelRatio||1),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const map={'Un hecho':'exp','Un pensamiento':'exp','Una emoción':'emo','Una sensación':'emo','Un recuerdo':'exp','Una expectativa':'exp','Una creencia':'exp','Una posibilidad':'elc'};
+ function sync(){Object.keys(MC).forEach(m=>hot[m]=0);document.querySelectorAll('#helps .chip[aria-pressed=true]').forEach(c=>{const m=map[c.textContent.trim()];if(m)hot[m]=1});const t=document.getElementById('t');typing=t&&t.value.trim()?1:0}
+ document.addEventListener('click',e=>{if(e.target.closest('#helps'))setTimeout(sync,0)});document.addEventListener('input',e=>{if(e.target.id==='t')sync()});
+ addEventListener('pointermove',e=>{mx=(e.clientX/innerWidth-.5);my=(e.clientY/innerHeight-.5)});
+ function size(){const r=cv.getBoundingClientRect();cv.width=r.width*dpr;cv.height=r.height*dpr}size();addEventListener('resize',size);
+ const lv={};Object.keys(MC).forEach(m=>lv[m]=0);let ty=0;
+ function draw(){requestAnimationFrame(draw);if(document.hidden)return;const W=cv.width,H=cv.height,R=Math.min(W,H)*.36,cx=W/2,cy=H/2;x.clearRect(0,0,W,H);if(!reduce)rot+=.0016;ty+=(typing-ty)*.05;Object.keys(lv).forEach(m=>lv[m]+=((hot[m]||0)-lv[m])*.06);
+  const ry=rot+mx*.6,rx=-.25+my*.3,cy1=Math.cos(ry),sy1=Math.sin(ry),cx1=Math.cos(rx),sx1=Math.sin(rx);
+  const L=P.map(p=>{let X=p.x*cy1-p.z*sy1,Z=p.x*sy1+p.z*cy1,Y=p.y*cx1-Z*sx1;Z=p.y*sx1+Z*cx1;return{X,Y,Z,m:p.m}}).sort((a,b)=>a.Z-b.Z);
+  x.globalCompositeOperation='lighter';
+  L.forEach(p=>{const d=(p.Z+1)/2,s=(.7+1.3*d)*dpr*(1+.5*lv[p.m]),a=(.1+.5*d)*(.5+.4*ty+.9*lv[p.m]);const px=cx+p.X*R,py=cy-p.Y*R;
+   x.fillStyle=MC[p.m];x.globalAlpha=Math.min(1,a);x.beginPath();x.arc(px,py,s,0,6.283);x.fill();if(d>.6){x.globalAlpha=Math.min(.22,a*.25);x.beginPath();x.arc(px,py,s*2.6,0,6.283);x.fill()}});
+  x.globalAlpha=1;x.globalCompositeOperation='source-over'}
+ draw()}}
+</script><script>
+{const g=document.getElementById('perSvg');if(g){const NS='http://www.w3.org/2000/svg',C=['#e5e5ea','#7CC7E8','#C3A6FF','#6ee0b0'],cnt=[64,158,128,228];let h='<defs><radialGradient id="pg"><stop offset="0" stop-color="#9b98ff" stop-opacity=".35"/><stop offset=".6" stop-color="#3cc8cb" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient><filter id="pb"><feGaussianBlur stdDeviation="2.2"/></filter></defs><circle cx="220" cy="220" r="210" fill="url(#pg)"/>';
+ // anillo exterior: las 578 fichas, por mapa
+ let k=0,o='';cnt.forEach((n,m)=>{for(let j=0;j<n;j++){const t=k++/578*Math.PI*2,rr=168+((k*37)%5)*7,x=220+Math.cos(t)*rr,y=220+Math.sin(t)*rr;o+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(1.3+(k%3)*.45).toFixed(2)}" fill="${C[m]}" opacity="${(.55+(k%4)*.12).toFixed(2)}"/>`}});
+ h+=`<g class="ring r3"><circle cx="220" cy="220" r="182" fill="none" stroke="#B7A6FF" stroke-opacity=".25"/>${o}</g>`;
+ let m2='';for(let j=0;j<40;j++){const t=j/40*Math.PI*2,x=220+Math.cos(t)*112,y=220+Math.sin(t)*112;m2+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.4" fill="#7CC7E8" opacity=".85"/>`}
+ h+=`<g class="ring r2"><circle cx="220" cy="220" r="112" fill="none" stroke="#7CC7E8" stroke-opacity=".35" stroke-dasharray="2 6"/>${m2}</g>`;
+ let m1='';for(let j=0;j<7;j++){const t=j/7*Math.PI*2-.4,x=220+Math.cos(t)*44,y=220+Math.sin(t)*44;m1+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.6" fill="#fff"/>`}
+ h+=`<circle cx="220" cy="220" r="58" fill="#ffffff0a" stroke="#ffffff55"/>${m1}<circle cx="220" cy="220" r="10" fill="#fff" filter="url(#pb)" opacity=".8"/><circle cx="220" cy="220" r="4" fill="#fff"/>`;
+ g.innerHTML=h}}
+</script></body>
+</html>
