@@ -246,7 +246,7 @@ nav.top .links a.cta{background:#f5f5f7;color:#000;font-weight:600;margin-left:6
 @media(max-width:600px){section{padding:96px 0}.hero{padding:80px 0 60px}.lv a{min-height:0}}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.aur i,.box:before,.per .r2:after,.per .r3:after{animation:none}}
 #orbH{position:absolute;left:50%;top:40px;transform:translateX(-50%);width:min(980px,120vw);height:min(980px,120vw);z-index:0;pointer-events:none;opacity:.38;-webkit-mask:radial-gradient(circle,#000 45%,transparent 72%);mask:radial-gradient(circle,#000 45%,transparent 72%)}
-.hero>*:not(.aur):not(#orbH){position:relative;z-index:1}
+.hero>*:not(.aur):not(#orbH){position:relative;z-index:1}.hero .lead{text-shadow:0 2px 18px #000,0 0 2px #000}
 .hero .lead{text-shadow:0 2px 18px #000,0 0 2px #000}
 .safe{margin:12px 0 0;padding:12px 14px;border-left:3px solid #FF8A3D;background:#ff8a3d14;border-radius:0 14px 14px 0;font-size:14px;color:#fff;line-height:1.45}
 #helps .chip{display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 11px;font-weight:600;color:#f2f2f7;background:linear-gradient(165deg,color-mix(in srgb,var(--c) 16%,transparent),color-mix(in srgb,var(--c) 5%,rgba(255,255,255,.02)));border:1px solid color-mix(in srgb,var(--c) 38%,transparent)}
@@ -362,6 +362,57 @@ h2:not(:has(.grad)){background:linear-gradient(180deg,#fff 30%,#b9b9c0);-webkit-
 .beta{display:inline-flex;align-items:center;gap:10px;margin:0 0 18px;padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;color:#000;background:linear-gradient(100deg,#3fe6a8,#3cc8cb 50%,#7CC7E8);box-shadow:0 14px 40px -14px #3fe6a8}
 .beta small{font-weight:500;color:#0b3b33}
 .defq{margin:34px 0 0;padding:26px 30px;border-radius:24px;border-left:3px solid #7CC7E8;background:linear-gradient(110deg,rgba(124,199,232,.10),rgba(155,152,255,.04) 60%,transparent);font-size:clamp(20px,2.2vw,26px);line-height:1.35;letter-spacing:-.02em;color:#fff;font-weight:500;max-width:760px;margin-inline:auto;text-align:left}
+
+/* === dic-24 · pulido general === */
+:root{--r:24px;--glass:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.018));--edge:rgba(255,255,255,.09);--hi:inset 0 1px 0 rgba(255,255,255,.07)}
+section>.w{position:relative}
+section:not(.closer):not(.sci)>.w:before{content:"";position:absolute;left:-120px;top:-70px;width:620px;height:320px;background:radial-gradient(ellipse at 40% 50%,rgba(124,199,232,.13),transparent 62%),radial-gradient(ellipse at 70% 55%,rgba(155,152,255,.10),transparent 60%);filter:blur(30px);pointer-events:none;z-index:-1}
+#por-que>.w:before,#mapas>.w:before{left:50%;transform:translateX(-50%)}
+.ey{letter-spacing:.04em}
+.lead{color:#c7c7cc;line-height:1.55}
+h2{margin-bottom:18px}
+section>.w>.lead{margin-bottom:0}
+/* tarjetas: un mismo lenguaje */
+.auto5 div,.lv a,.cmp>div,.dp,.per3,.ltd,.eco li,.inv,.sci3 div,.dpg>div{box-shadow:var(--hi),0 24px 60px -40px rgba(0,0,0,.9)}
+.auto5 div,.cmp>div,.dp,.sci3 div{background:var(--glass);border-color:var(--edge);backdrop-filter:blur(14px)}
+.auto5 div,.cmp>div,.lv a,.eco li,.ltd,.per3,.dp{border-radius:var(--r)}
+.auto5 div:hover,.cmp>div:hover,.eco li:hover{border-color:rgba(255,255,255,.18);transform:translateY(-2px)}
+.auto5 div,.cmp>div,.eco li{transition:transform .3s,border-color .3s}
+/* números de "Qué ganas" */
+.gain div{grid-template-columns:46px 1fr;align-items:start}
+.gain i{width:46px!important;height:46px!important;border-radius:50%;font-size:13px!important;font-weight:600;letter-spacing:.04em;color:var(--c)!important;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--c) 22%,transparent),rgba(10,10,14,.9) 70%)!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 55%,transparent),0 0 22px -4px color-mix(in srgb,var(--c) 60%,transparent)}
+.gain b{font-size:17px!important}
+.gain p{color:#a1a1a6}
+/* cifras reales del mapa */
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) 1.3fr;gap:1px;margin:22px 0 6px;border-radius:20px;overflow:hidden;background:rgba(255,255,255,.08);box-shadow:var(--hi)}
+.nums div{background:#09090c;padding:14px 14px 12px;position:relative}
+.nums div:before{content:"";position:absolute;left:14px;right:14px;top:0;height:2px;border-radius:2px;background:var(--c);opacity:.8;box-shadow:0 0 12px var(--c)}
+.nums b{display:block;font-size:26px;font-weight:600;letter-spacing:-.03em;color:#fff;line-height:1.1}
+.nums span{font-size:12.5px;color:var(--c);font-weight:600}
+.nums .tot{background:linear-gradient(135deg,rgba(124,199,232,.14),rgba(155,152,255,.12))}.nums .tot:before{background:linear-gradient(90deg,#7CC7E8,#9b98ff)}
+.nums .tot b{background:linear-gradient(100deg,#7CC7E8,#9b98ff);-webkit-background-clip:text;background-clip:text;color:transparent}.nums .tot span{color:#a1a1a6}
+@media(max-width:600px){.nums{grid-template-columns:repeat(2,1fr)}.nums .tot{grid-column:1/-1}}
+/* dos personas: paleta atenuada */
+.dp{background:linear-gradient(170deg,rgba(255,255,255,.045),rgba(255,255,255,.01))}
+.dpev{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.12);font-weight:500;padding:20px}
+.dpl button{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.14);color:#d2d2d7;display:inline-flex;align-items:center;gap:8px;font-weight:500}
+.dpl button:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c);opacity:.85}
+.dpl button:hover{border-color:rgba(255,255,255,.28);color:#fff}
+.dpl button[aria-pressed=true]{background:rgba(255,255,255,.10);color:#fff;border-color:color-mix(in srgb,var(--c) 55%,transparent);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 12%,transparent)}
+.dpg>div{background:rgba(0,0,0,.28);border-color:rgba(255,255,255,.08)}
+.dpi{background:rgba(255,255,255,.035);border-left:2px solid color-mix(in srgb,var(--c) 70%,transparent);color:#e5e5ea}
+.dpi small{color:var(--c);opacity:.9}
+/* comparativa y principios */
+.cmp>div.me{background:linear-gradient(165deg,rgba(124,199,232,.11),rgba(155,152,255,.06) 70%,rgba(255,255,255,.01))}
+.pr div{transition:background .3s}.pr div:hover{background:#0c0c10}
+.pr b{color:#fff}
+/* base científica y pie */
+.sci{background:linear-gradient(180deg,transparent,rgba(124,199,232,.025))}
+footer{padding:44px 0 52px;border-top:1px solid var(--line)}
+.beta{gap:10px}
+/* infinito 3D detrás del título */
+#orbH{top:0px!important;width:min(1180px,100vw)!important;height:min(560px,70vw)!important;opacity:.78!important;-webkit-mask:radial-gradient(ellipse 52% 56% at 50% 50%,#000 72%,transparent 100%)!important;mask:radial-gradient(ellipse 52% 56% at 50% 50%,#000 72%,transparent 100%)!important}
+@media(max-width:600px){#orbH{opacity:.45!important;top:30px!important}}
 </style>
 </head>
 <body>
@@ -396,13 +447,14 @@ h2:not(:has(.grad)){background:linear-gradient(180deg,#fff 30%,#b9b9c0);-webkit-
 <h2>Decide con un <span class="grad">perímetro de atención más amplio.</span></h2>
 <div class="val">
 <div>
-<p class="lead">Lo que vives en un momento parece una sola cosa. En realidad está hecho de muchas piezas: lo que pasa, lo que recuerdas, lo que esperas, lo que notas en el cuerpo, lo que te cuentas y lo que tiendes a hacer.</p>
-<p class="lead">Cada vez que usas HDR, observas de qué está hecho lo que estás viviendo. Para eso cuentas con <b style="color:#fff">casi 600 piezas</b>: 4 mapas, 12 submapas y 578 fichas. No es para analizarte, sino para ver más antes de decidir.</p>
+<p class="lead">Un momento parece una sola cosa. En realidad se compone de muchas piezas que llegan a la vez: lo que pasa, lo que recuerdas, lo que anticipas, lo que registra tu cuerpo, lo que te cuentas y lo que tiendes a hacer. Tu automático elige entre ellas sin consultarte, y casi siempre se queda con muy pocas.</p>
+<p class="lead">HDR pone esas piezas a la vista. Cada vez que lo usas, miras lo que vives con <b style="color:#fff">578 fichas</b> ordenadas en 4 mapas y 12 submapas. No es para analizarte: es para que decidas viendo más.</p>
+<div class="nums" aria-label="Fichas por mapa"><div style="--c:#e9e9ef"><b>64</b><span>Observo</span></div><div style="--c:#7CC7E8"><b>158</b><span>Pienso</span></div><div style="--c:#C3A6FF"><b>128</b><span>Siento</span></div><div style="--c:#6ee0b0"><b>228</b><span>Hago</span></div><div class="tot"><b>578</b><span>fichas en total</span></div></div>
 <div class="gain">
-<div><i>1</i><span><b>Ves más antes de actuar</b><p>Tu automático decide con lo primero que aparece. HDR te muestra el resto de piezas que también están en juego.</p></span></div>
-<div><i>2</i><span><b>Separas lo que pasa de lo que te cuentas</b><p>Una interpretación deja de parecer un hecho, y aparecen otras lecturas posibles.</p></span></div>
-<div><i>3</i><span><b>Eliges tu respuesta</b><p>Con un perímetro de atención más amplio, la decisión deja de ser una reacción y pasa a ser una elección.</p></span></div>
-<div><i>4</i><span><b>Cada vez lo ves antes</b><p>Al repetirlo, reconoces tus patrones y los ves venir sin necesidad de la app.</p></span></div>
+<div style="--c:#e9e9ef"><i>01</i><span><b>Ves más antes de actuar</b><p>Tu automático decide con lo primero que aparece. HDR te muestra el resto de piezas que también están en juego.</p></span></div>
+<div style="--c:#7CC7E8"><i>02</i><span><b>Separas lo que pasa de lo que te cuentas</b><p>Una interpretación deja de parecer un hecho, y aparecen otras lecturas posibles.</p></span></div>
+<div style="--c:#C3A6FF"><i>03</i><span><b>Eliges tu respuesta</b><p>Con un perímetro de atención más amplio, la decisión deja de ser una reacción y pasa a ser una elección.</p></span></div>
+<div style="--c:#6ee0b0"><i>04</i><span><b>Cada vez lo ves antes</b><p>Al repetirlo, reconoces tus patrones y los ves venir sin necesidad de la app.</p></span></div>
 </div>
 </div>
 <figure class="per3" aria-label="El mismo momento visto con tres perímetros de atención: en automático ves 2 o 3 piezas y reaccionas; si te paras ves algunas más; con HDR tienes delante las 578 fichas de los cuatro mapas y eliges.">
@@ -433,10 +485,10 @@ h2:not(:has(.grad)){background:linear-gradient(180deg,#fff 30%,#b9b9c0);-webkit-
 <p class="lead">El hecho es el mismo. Lo que cambia es lo que cada mente le añade. Enciende las capas una a una.</p>
 <div class="dp">
 <div class="dpev"><small>LO QUE PASA</small>Tu jefa te escribe: «¿Tienes cinco minutos?»</div>
-<div class="dpl" id="dpl"><button style="--c:#4fc3ff" data-l="0" aria-pressed="false">Lo que piensa</button><button style="--c:#b98bff" data-l="1" aria-pressed="false">Lo que siente</button><button style="--c:#3fe6a8" data-l="2" aria-pressed="false">Lo que hace</button></div>
+<div class="dpl" id="dpl"><button style="--c:#9cc6d8" data-l="0" aria-pressed="false">Lo que piensa</button><button style="--c:#b3a8d4" data-l="1" aria-pressed="false">Lo que siente</button><button style="--c:#9cc9b6" data-l="2" aria-pressed="false">Lo que hace</button></div>
 <div class="dpg">
-<div><h3>Persona A</h3><p class="dpi" style="--c:#4fc3ff" data-l="0"><small>PIENSA</small>«Seguro que he hecho algo mal.»</p><p class="dpi" style="--c:#b98bff" data-l="1"><small>SIENTE</small>Un nudo en el estómago y prisa.</p><p class="dpi" style="--c:#3fe6a8" data-l="2"><small>HACE</small>Entra a la defensiva y se justifica antes de saber de qué se trata.</p></div>
-<div><h3>Persona B</h3><p class="dpi" style="--c:#4fc3ff" data-l="0"><small>PIENSA</small>«Querrá comentar el proyecto.»</p><p class="dpi" style="--c:#b98bff" data-l="1"><small>SIENTE</small>Curiosidad y algo de calma.</p><p class="dpi" style="--c:#3fe6a8" data-l="2"><small>HACE</small>Entra con preguntas y escucha primero.</p></div>
+<div><h3>Persona A</h3><p class="dpi" style="--c:#9cc6d8" data-l="0"><small>PIENSA</small>«Seguro que he hecho algo mal.»</p><p class="dpi" style="--c:#b3a8d4" data-l="1"><small>SIENTE</small>Un nudo en el estómago y prisa.</p><p class="dpi" style="--c:#9cc9b6" data-l="2"><small>HACE</small>Entra a la defensiva y se justifica antes de saber de qué se trata.</p></div>
+<div><h3>Persona B</h3><p class="dpi" style="--c:#9cc6d8" data-l="0"><small>PIENSA</small>«Querrá comentar el proyecto.»</p><p class="dpi" style="--c:#b3a8d4" data-l="1"><small>SIENTE</small>Curiosidad y algo de calma.</p><p class="dpi" style="--c:#9cc9b6" data-l="2"><small>HACE</small>Entra con preguntas y escucha primero.</p></div>
 </div>
 <p class="dpend" id="dpend" hidden><b style="color:#fff">Mismo hecho, dos realidades.</b> HDR te ayuda a ver qué parte pone tu mente, antes de que decida por ti.</p>
 </div>
@@ -553,7 +605,7 @@ h2:not(:has(.grad)){background:linear-gradient(180deg,#fff 30%,#b9b9c0);-webkit-
 </div></section>
 
 <footer><div class="w">
-<a class="beta" href="https://wa.me/34672673614?text=Hola%2C%20quiero%20entrar%20en%20la%20beta%20de%20HDR" target="_blank" rel="noopener">Pedir acceso a la beta por WhatsApp <small>+34 672 673 614</small></a>
+<a class="beta" href="https://wa.me/34672673614?text=Hola%2C%20quiero%20entrar%20en%20la%20beta%20de%20HDR" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.4-.3z"/></svg>Pedir acceso a la beta</a>
 <div class="fl"><a href="https://hdr-rvyg.netlify.app/plataforma/">Plataforma</a><a href="https://hdr-rvyg.netlify.app/ontologia/">La ontología</a><a href="https://hdr-rvyg.netlify.app/">Web de HDR</a><a href="matriz.html">La Matriz</a><a href="https://hdr-rvyg.netlify.app/datos/">Tus datos y privacidad</a><a href="/aviso-legal/">Aviso legal</a></div>
 <p style="font-size:13px;color:var(--soft)">© 2026 MT HDR Tech SL · Human Digital Redesign · Barcelona. Todos los derechos reservados. HDR es una herramienta de autoobservación: no ofrece diagnóstico ni sustituye a un profesional. Si estás en crisis, llama al 112, al 024 o, si sufres violencia de pareja, al 016 (España).</p>
 <p class="legal" style="font-size:12px;color:#86868b;line-height:1.6;margin-top:10px">Titular: <b style="color:#d2d2d7;font-weight:600">MT HDR Tech, S.L.</b> · NIF B56640014 · C/ Antoni de Capmany, 65, puerta 2, 08028 Barcelona · Registro Mercantil de Barcelona, tomo 49019, folio 133, hoja B-604712 · <a href="/aviso-legal/" style="color:#7CC7E8">Aviso legal completo</a></p>
@@ -606,8 +658,8 @@ document.querySelectorAll('section h2,section .ey,section .lead,.val>*,.arch>div
 <script>
 {const cv=document.getElementById('orbH');if(cv&&cv.getContext){const x=cv.getContext('2d'),N=578,P=[];const MC={obs:'#e5e5ea',exp:'#7CC7E8',emo:'#C3A6FF',elc:'#6ee0b0'},MK=['obs','exp','emo','elc'],cnt=[64,158,128,228];
  // reparto de los cuatro mapas en sectores, como en la Matriz
- let k=0;MK.forEach((m,j)=>{for(let n=0;n<cnt[j];n++){const i=k++,y=1-2*(i+.5)/N,r=Math.sqrt(1-y*y),a=i*2.399963;P.push({x:Math.cos(a)*r,y,z:Math.sin(a)*r,m})}});
- P.forEach(p=>{const lon=Math.atan2(p.z,p.x);const q=((lon+Math.PI)/(2*Math.PI)*4)|0;p.m=MK[Math.min(3,q)]});
+ let k=0;MK.forEach((m,j)=>{for(let n=0;n<cnt[j];n++){const i=k++;P.push({t:2*Math.PI*(i+.5)/N,ph:i*2.399963,rr:.02+.07*((i*7919)%97)/97,m})}});
+ const C=t=>{const s=Math.sin(t),c=Math.cos(t),d=1+s*s;return[1.55*c/d,1.55*s*c/d,.42*s]};
  const hot={};let typing=0,rot=0,mx=0,my=0,dpr=Math.min(2,devicePixelRatio||1),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const map={'Un hecho':'exp','Un pensamiento':'exp','Una emoción':'emo','Una sensación':'emo','Un recuerdo':'exp','Una expectativa':'exp','Una creencia':'exp','Una posibilidad':'elc'};
  function sync(){Object.keys(MC).forEach(m=>hot[m]=0);document.querySelectorAll('#helps .chip[aria-pressed=true]').forEach(c=>{const m=map[c.textContent.trim()];if(m)hot[m]=1});const t=document.getElementById('t');typing=t&&t.value.trim()?1:0}
@@ -615,11 +667,13 @@ document.querySelectorAll('section h2,section .ey,section .lead,.val>*,.arch>div
  addEventListener('pointermove',e=>{mx=(e.clientX/innerWidth-.5);my=(e.clientY/innerHeight-.5)});
  function size(){const r=cv.getBoundingClientRect();cv.width=r.width*dpr;cv.height=r.height*dpr}size();addEventListener('resize',size);
  const lv={};Object.keys(MC).forEach(m=>lv[m]=0);let ty=0;
- function draw(){requestAnimationFrame(draw);if(document.hidden)return;const W=cv.width,H=cv.height,R=Math.min(W,H)*.36,cx=W/2,cy=H/2;x.clearRect(0,0,W,H);if(!reduce)rot+=.0016;ty+=(typing-ty)*.05;Object.keys(lv).forEach(m=>lv[m]+=((hot[m]||0)-lv[m])*.06);
-  const ry=rot+mx*.6,rx=-.25+my*.3,cy1=Math.cos(ry),sy1=Math.sin(ry),cx1=Math.cos(rx),sx1=Math.sin(rx);
-  const L=P.map(p=>{let X=p.x*cy1-p.z*sy1,Z=p.x*sy1+p.z*cy1,Y=p.y*cx1-Z*sx1;Z=p.y*sx1+Z*cx1;return{X,Y,Z,m:p.m}}).sort((a,b)=>a.Z-b.Z);
+ function draw(){requestAnimationFrame(draw);if(document.hidden)return;const W=cv.width,H=cv.height,R=Math.min(W*.28,H*.58),cx=W/2,cy=H/2;x.clearRect(0,0,W,H);if(!reduce)rot+=.004;ty+=(typing-ty)*.05;Object.keys(lv).forEach(m=>lv[m]+=((hot[m]||0)-lv[m])*.06);
+  const ry=Math.sin(rot*.9)*.55+mx*.5,rx=-.42+Math.sin(rot*.6)*.12+my*.25,cy1=Math.cos(ry),sy1=Math.sin(ry),cx1=Math.cos(rx),sx1=Math.sin(rx);
+  const fl=rot*1.6;const L=P.map(p=>{const t=p.t+fl,a=C(t),b=C(t+.01),tx=b[0]-a[0],tyy=b[1]-a[1],n=Math.hypot(tx,tyy)||1,nx=-tyy/n,ny=tx/n,cp=Math.cos(p.ph+rot*3),sp=Math.sin(p.ph+rot*3);const px0=a[0]+p.rr*cp*nx,py0=a[1]+p.rr*cp*ny,pz0=a[2]+p.rr*sp;let X=px0*cy1-pz0*sy1,Z=px0*sy1+pz0*cy1,Y=py0*cx1-Z*sx1;Z=py0*sx1+Z*cx1;Z=Math.max(-1,Math.min(1,Z/1.2));return{X,Y,Z,m:p.m}}).sort((a,b)=>a.Z-b.Z);
   x.globalCompositeOperation='lighter';
-  L.forEach(p=>{const d=(p.Z+1)/2,s=(.7+1.3*d)*dpr*(1+.5*lv[p.m]),a=(.1+.5*d)*(.5+.4*ty+.9*lv[p.m]);const px=cx+p.X*R,py=cy-p.Y*R;
+  {const prj=t=>{const a=C(t);let X=a[0]*cy1-a[2]*sy1,Z=a[0]*sy1+a[2]*cy1,Y=a[1]*cx1-Z*sx1;return[cx+X*R,cy-Y*R]};const SC=['#7CC7E8','#C3A6FF','#6ee0b0','#e9e9ef'];
+   for(let g=0;g<2;g++){x.lineCap='round';x.lineWidth=(g?1.4:7)*dpr;x.globalAlpha=g?.55:.10;for(let k=0;k<120;k++){const t0=k/120*6.2832,t1=(k+1)/120*6.2832,A=prj(t0),B=prj(t1);x.strokeStyle=SC[(k/30)|0];x.beginPath();x.moveTo(A[0],A[1]);x.lineTo(B[0],B[1]);x.stroke()}}}
+  L.forEach(p=>{const d=(p.Z+1)/2,s=(1.1+2.1*d)*dpr*(1+.5*lv[p.m]),a=(.28+.72*d)*(.75+.3*ty+.6*lv[p.m]);const px=cx+p.X*R,py=cy-p.Y*R;
    x.fillStyle=MC[p.m];x.globalAlpha=Math.min(1,a);x.beginPath();x.arc(px,py,s,0,6.283);x.fill();if(d>.6){x.globalAlpha=Math.min(.22,a*.25);x.beginPath();x.arc(px,py,s*2.6,0,6.283);x.fill()}});
   x.globalAlpha=1;x.globalCompositeOperation='source-over'}
  draw()}}
